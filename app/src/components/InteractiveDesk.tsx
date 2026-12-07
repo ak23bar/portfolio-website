@@ -249,7 +249,7 @@ export function InteractiveDesk({ animate, activeId, seated, onSelect, onSit }: 
           </Text>
           {seated ? (
             <Text position={[0, -0.22, 0.065]} fontSize={0.04} color="#93a0b4" anchorX="center">
-              click hardware · systems · people
+              click hardware · systems · you
             </Text>
           ) : null}
         </Hotspot>
@@ -276,7 +276,7 @@ export function InteractiveDesk({ animate, activeId, seated, onSelect, onSit }: 
             <meshStandardMaterial color="#1c222c" metalness={0.5} roughness={0.35} />
           </mesh>
           <Text position={[0, 0.12, 0.22]} fontSize={0.065} color="#93a0b4" anchorX="center">
-            people
+            you
           </Text>
         </Hotspot>
 

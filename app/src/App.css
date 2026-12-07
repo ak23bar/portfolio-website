@@ -547,10 +547,41 @@
   color: var(--text-muted);
 }
 
-.about-note {
-  margin: 0;
-  max-width: 48rem;
+.about-standalone {
+  max-width: 40rem;
+}
+
+.about-lede {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.55rem);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.about-body {
+  margin: 1rem 0 0;
   color: var(--text-muted);
+}
+
+.about-signoff {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.about-links {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
+}
+
+.about-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.about-links a:hover {
+  color: var(--accent-strong);
 }
 
 .work-layer,

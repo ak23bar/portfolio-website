@@ -5,35 +5,35 @@ export type DeskHotspot = {
   body: string
 }
 
-/** Clickable desk parts. Layers map identity without employer branding. */
+/** Clickable desk parts. Personal + technical, first person. */
 export const deskHotspots: DeskHotspot[] = [
   {
     id: 'hardware',
     label: 'Hardware',
     title: 'Foundations',
-    body: 'Computer engineering roots: digital systems, embedded work, FPGA acceleration, and hardware/software co-design. The base everything else sits on.',
+    body: 'FPGA work on PocketFilter for real-time DNA detection, bare-metal and embedded systems, ARM, digital design, and the Northwestern hls4ml program. This is the layer where I learn how computation actually runs.',
   },
   {
     id: 'systems',
     label: 'Systems',
     title: 'Infrastructure',
-    body: 'Software platforms, cloud, data, and production reliability. How pieces become systems that hold up in practice.',
+    body: 'Full-stack platforms, APIs, databases, cloud, CI, and multi-tenant SaaS. From MLS property search to RAG systems and production services, I care about architecture that stays reliable when other people depend on it.',
   },
   {
     id: 'agents',
     label: 'Agents',
     title: 'Intelligent systems',
-    body: 'Agentic AI, evaluation, governance, and human gates. Independent work on SAGE and SEEM, plus enterprise AI engineering in production settings.',
+    body: 'Governed agentic execution, evaluation, and human gates. SAGE and SEEM are where I explore persistent context and authorization; enterprise AI work is where those ideas have to survive real workflows.',
   },
   {
     id: 'people',
-    label: 'People',
-    title: 'Teaching and community',
-    body: 'Mentorship, tutoring, career advising, public speaking, and Global Shapers. Technology connected to people and institutions.',
+    label: 'You',
+    title: 'This is for you',
+    body: 'If you are hiring, collaborating, mentoring, or just curious, start a conversation. I teach, advise, and build with people, not only for systems. Reach out and tell me what you are working on.',
   },
 ]
 
 export const deskDefault = {
   title: 'Walk up to the desk',
-  body: 'Sit in the chair (or use Sit at desk), then click hardware, the keyboard, the monitor, or the notebook. Each layer is part of how I work.',
+  body: 'Sit in the chair, then open a layer: foundations, infrastructure, agents, or you. Each one is a real part of how I work.',
 } as const
