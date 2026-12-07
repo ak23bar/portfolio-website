@@ -79,8 +79,9 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  min-height: 64px;
+  gap: 0.75rem 1rem;
+  min-height: 56px;
+  padding-block: 0.35rem;
 }
 
 .wordmark {
@@ -178,65 +179,69 @@
   color: var(--accent);
 }
 
-/* ---- hero: JS-Mastery-style copy | 3D split ---- */
+/* ---- hero: copy | desk split ---- */
 .hero {
   position: relative;
-  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem);
   border-bottom: 1px solid var(--hairline);
   overflow: hidden;
 }
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-  align-items: center;
-  min-height: min(72vh, 680px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 0.85rem + 1.5vw, 2.25rem);
+  align-items: stretch;
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 100%;
 }
 
 .hero-identity-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  gap: 0.9rem;
+  margin: 0;
 }
 
 .hero-brand {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-size: clamp(1.85rem, 1.35rem + 2vw, 2.85rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .hero-identity {
-  margin: 0.4rem 0 0;
-  font-size: 0.95rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
   color: var(--text);
 }
 
 .hero-thesis {
   margin: 0;
-  max-width: 42ch;
-  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
-  line-height: 1.5;
+  max-width: none;
+  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.12rem);
+  line-height: 1.55;
 }
 
 .hero-support {
-  margin: 0.85rem 0 0;
-  max-width: 44ch;
+  margin: 0;
+  max-width: none;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .hero-brandline {
-  margin: 1rem 0 0;
+  margin: 0;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--accent);
@@ -244,17 +249,17 @@
 
 .hero-actions {
   list-style: none;
-  margin: 1.6rem 0 0;
-  padding: 0;
+  margin: auto 0 0;
+  padding: 0.35rem 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem 0.85rem;
+  gap: 0.55rem 0.75rem;
   align-items: center;
 }
 
 .hero-portrait {
   margin: 0;
-  width: 72px;
+  width: 64px;
   flex-shrink: 0;
   aspect-ratio: 1;
   border: 1px solid var(--hairline);
@@ -275,44 +280,47 @@
   position: relative;
   min-width: 0;
   display: grid;
-  gap: 0.85rem;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  height: 100%;
 }
 
 .desk-panel {
   margin: 0;
-  padding: 1rem 1.15rem;
+  padding: 0.85rem 1rem;
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
 }
 
 .desk-panel-kicker {
-  margin: 0 0 0.35rem;
-  font-size: 0.7rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .desk-panel-title {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.35rem;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
 
 .desk-panel-body {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .desk-hotspot-list {
   list-style: none;
-  margin: 0.9rem 0 0;
+  margin: 0.7rem 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .desk-hotspot-list button {
@@ -336,9 +344,10 @@
 .hero-stage {
   position: relative;
   border: 1px solid var(--hairline);
-  border-radius: 18px;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-elevated);
+  min-height: 0;
 }
 
 .hero-stage--full,
@@ -387,7 +396,7 @@
 .hero-canvas {
   position: relative;
   width: 100%;
-  height: clamp(300px, 46vh, 480px);
+  height: clamp(260px, 38vh, 400px);
   background: #151920;
 }
 
@@ -965,17 +974,23 @@
 @media (max-width: 900px) {
   .hero-layout {
     grid-template-columns: 1fr;
-    min-height: 0;
-    gap: 1.5rem;
+    gap: 1.35rem;
+  }
+
+  .hero-copy {
+    gap: 0.75rem;
+  }
+
+  .hero-actions {
+    margin-top: 0.35rem;
+  }
+
+  .hero-3d {
+    height: auto;
   }
 
   .hero-canvas {
-    height: clamp(280px, 48vh, 420px);
-  }
-
-  .hero-thesis,
-  .hero-support {
-    max-width: none;
+    height: clamp(260px, 42vh, 380px);
   }
 
   .now-grid {
