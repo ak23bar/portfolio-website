@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deskDefault, deskHotspots } from '../content/desk'
 import { profile } from '../content/profile'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { DeskArcade } from './arcade/DeskArcade'
 import { HeroScene } from './HeroScene'
 
 export function Hero() {
@@ -209,6 +210,7 @@ export function Hero() {
               <div className="hero-canvas-loading mono" aria-hidden={ready} aria-live="polite">
                 Loading desk…
               </div>
+              <DeskArcade open={seated} onClose={() => setSeated(false)} />
             </div>
             {fullscreen ? panel : null}
           </div>

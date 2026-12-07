@@ -250,7 +250,7 @@ export function InteractiveDesk({ animate, activeId, seated, onSelect, onSit }: 
           </Text>
           {seated ? (
             <Text position={[0, -0.22, 0.065]} fontSize={0.04} color="#93a0b4" anchorX="center">
-              click hardware · systems · you
+              arcade online
             </Text>
           ) : null}
         </Hotspot>

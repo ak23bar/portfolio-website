@@ -445,6 +445,144 @@
   border-bottom: none;
 }
 
+/* ---- desk arcade ---- */
+.desk-arcade {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: rgba(12, 14, 18, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+}
+
+.desk-arcade-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.desk-arcade-title {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--accent-strong);
+  letter-spacing: 0.03em;
+}
+
+.desk-arcade-body {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 9.5rem) minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+}
+
+.desk-arcade-games {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  border-right: 1px solid var(--hairline);
+  overflow: auto;
+}
+
+.desk-arcade-games button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin-bottom: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.desk-arcade-games button:hover:not(:disabled),
+.desk-arcade-games button.is-active {
+  border-color: var(--hairline-lit);
+  background: var(--accent-dim);
+  color: var(--text);
+}
+
+.desk-arcade-games button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.desk-arcade-game-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.desk-arcade-game-meta {
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+
+.desk-arcade-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  padding: 0.5rem 0.65rem 0.65rem;
+}
+
+.desk-arcade-blurb {
+  margin: 0 0 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.desk-arcade-loading {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  min-height: 8rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.arcade-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: #12151a;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .desk-arcade-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .desk-arcade-games {
+    display: flex;
+    gap: 0.35rem;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    overflow-x: auto;
+  }
+
+  .desk-arcade-games li {
+    flex: 0 0 auto;
+  }
+
+  .desk-arcade-games button {
+    margin-bottom: 0;
+    min-width: 7.5rem;
+  }
+}
+
 /* ---- accomplishments ---- */
 .accomplishments {
   padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
