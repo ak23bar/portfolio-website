@@ -25,7 +25,7 @@ const enhancedTerminalCommands = {
     // Enhanced help with better formatting
     helpme: () => {
         const sections = [
-            '<div style="color: #ffff00; font-weight: bold;">PORTFOLIO TERMINAL v1.9</div>',
+            '<div style="color: #ffff00; font-weight: bold;">PORTFOLIO TERMINAL v2.0</div>',
             '<div style="color: #888888; margin: 10px 0;">═══════════════════════════════════════</div>',
             '',
             '<div style="color: #ffff00;">📂 NAVIGATION COMMANDS</div>',
@@ -1259,7 +1259,7 @@ Type 'man &lt;command&gt;' for detailed help.
         return `<div style="color: #00ff41;">
 <div style="color: #ffff00;">TERMINAL STATUS</div>
 <div style="color: #888888;">═════════════════</div>
-System: Portfolio OS v1.9<br>
+System: Portfolio OS v2.0<br>
 Commands loaded: ${commandCount}<br>
 Current path: ${currentPath}<br>
 History entries: ${commandHistory.length}<br>
@@ -1278,7 +1278,7 @@ function getTerminalWelcomeMarkup() {
     return `<div class="cli-output" data-terminal-welcome="true" style="color: #00ff41; font-family: 'Courier New', monospace;">
 <span style="color: #ffff00;">Site Terminal</span>
 <span style="color: #888888;">─────────────────────────────────────────────────</span>
-<span style="color: #00ccff;">System:</span> Portfolio OS v1.9 | <span style="color: #00ccff;">User:</span> akbar@portfolio-system
+<span style="color: #00ccff;">System:</span> Portfolio OS v2.0 | <span style="color: #00ccff;">User:</span> akbar@portfolio-system
 <span style="color: #888888;">Use this as a fast keyboard layer for the site.</span>
 <br>
 <span style="color: #ffff00;">Try:</span> <span style="color: #ffffff;">ls</span> · <span style="color: #ffffff;">tree</span> · <span style="color: #ffffff;">cd projects</span> · <span style="color: #ffffff;">cat bio.txt</span> · <span style="color: #ffffff;">email</span> · <span style="color: #ffffff;">resume</span> · <span style="color: #ffffff;">help</span>
@@ -1668,7 +1668,7 @@ window.addEventListener('load', function() {
 
 // Version Management System
 const versionConfig = {
-    current: "1.9",
+    current: "2.0",
     lastUpdated: "August 23, 2026",
     changelog: [
         "Promoted to Enterprise AI Engineering Intern at AHEAD, surfaced as progression within a single role entry",
