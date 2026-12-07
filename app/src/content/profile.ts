@@ -24,7 +24,7 @@ export const profile = {
     { label: 'Contact', href: '#contact', external: false },
     { label: 'My work', href: '#work', external: false },
     { label: 'Milestones', href: '#recognition', external: false },
-    { label: 'Community & Impact', href: '#impact', external: false },
+    { label: 'Impact', href: '#impact', external: false },
   ],
   email: 'akbaraman797@gmail.com',
   links: {

@@ -316,6 +316,10 @@
   color: var(--text-muted);
 }
 
+.hero-connect-links > span {
+  white-space: nowrap;
+}
+
 .hero-connect-links a {
   color: var(--accent-strong);
   text-decoration: none;
