@@ -1,4 +1,4 @@
-import { featuredAccomplishments } from '../content/accomplishments'
+import { featuredAccomplishments, recognitionIntro } from '../content/accomplishments'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function Recognition() {
@@ -8,25 +8,22 @@ export function Recognition() {
     <section id="recognition" className="recognition" ref={root}>
       <div className="wrap">
         <div className="section-head">
-          <h2 className="section-label">recognition</h2>
-          <p className="section-lede">
-            Selected milestones: public speaking and competitive research programs.
-          </p>
+          <h2 className="section-title">Recognition &amp; Features</h2>
+          <p className="section-lede">{recognitionIntro}</p>
         </div>
 
         <ol className="acc-list">
           {featuredAccomplishments.map((item) => (
             <li key={item.id} className="acc-item">
               <p className="acc-kicker mono">
-                {item.organization ?? item.category}
-                {item.date ? ` · ${item.date}` : ''}
+                {item.organization} · {item.date}
               </p>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
               {item.href ? (
                 <p className="acc-link mono">
                   <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    Learn more →
+                    {item.linkLabel ?? 'Learn more →'}
                   </a>
                 </p>
               ) : null}
