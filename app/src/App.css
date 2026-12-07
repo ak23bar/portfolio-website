@@ -1,5 +1,7 @@
 .app-shell {
   position: relative;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .mono {
@@ -9,9 +11,10 @@
 
 .wrap {
   width: 100%;
-  max-width: var(--col);
+  max-width: min(var(--col), 100%);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  padding-inline: clamp(1rem, 0.75rem + 1.5vw, 2rem);
+  box-sizing: border-box;
 }
 
 .skip-link {
@@ -184,7 +187,8 @@
   position: relative;
   padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem);
   border-bottom: 1px solid var(--hairline);
-  overflow: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .hero-layout {
@@ -192,6 +196,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 0.85rem + 1.5vw, 2.25rem);
   align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hero-copy {
@@ -200,7 +206,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
   min-height: 100%;
+  overflow-wrap: anywhere;
 }
 
 .hero-identity-row {
@@ -311,13 +320,20 @@
 
 .hero-connect-links {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.15rem;
+  row-gap: 0.2rem;
   font-size: 0.9rem;
   line-height: 1.65;
   color: var(--text-muted);
+  max-width: 100%;
 }
 
 .hero-connect-links > span {
   white-space: nowrap;
+  max-width: 100%;
 }
 
 .hero-connect-links a {
@@ -357,6 +373,7 @@
   margin: 0;
   position: relative;
   min-width: 0;
+  max-width: 100%;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 0.55rem;
@@ -428,6 +445,8 @@
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg-elevated);
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
   height: 100%;
 }
@@ -480,8 +499,11 @@
   position: relative;
   flex: 1 1 auto;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 0;
   height: 100%;
+  overflow: hidden;
   background: #151920;
 }
 
@@ -1128,7 +1150,7 @@
 /* ---- responsive ---- */
 @media (max-width: 900px) {
   .hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.35rem;
   }
 
@@ -1137,8 +1159,16 @@
   }
 
   .hero-3d {
-    min-height: clamp(300px, 52vh, 440px);
-    height: clamp(300px, 52vh, 440px);
+    width: 100%;
+    min-height: clamp(280px, 48vh, 400px);
+    height: clamp(280px, 48vh, 400px);
+  }
+
+  .hero-stage-toolbar {
+    top: 0.5rem;
+    right: 0.5rem;
+    left: 0.5rem;
+    justify-content: flex-end;
   }
 
   .now-grid {
@@ -1150,12 +1180,14 @@
   .header-inner {
     align-items: flex-start;
     padding-block: 0.65rem;
+    max-width: 100%;
   }
 
   .site-nav {
     width: 100%;
+    max-width: 100%;
     justify-content: flex-start;
-    gap: 0.55rem 0.9rem;
+    gap: 0.45rem 0.75rem;
   }
 
   .site-nav a {
@@ -1165,6 +1197,40 @@
 
   .matrix-link .matrix-label {
     display: none;
+  }
+
+  .hero {
+    padding-block: 1.35rem 1.5rem;
+  }
+
+  .hero-brand {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+
+  .hero-identity-row {
+    gap: 0.7rem;
+  }
+
+  .hero-portrait {
+    width: 56px;
+  }
+
+  .hero-connect-links {
+    font-size: 0.84rem;
+  }
+
+  .desk-panel {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .desk-hotspot-list {
+    gap: 0.35rem;
+  }
+
+  .desk-tool-btn {
+    min-height: 34px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
   }
 
   .work-item {
