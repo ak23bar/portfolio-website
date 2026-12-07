@@ -18,7 +18,9 @@
     /* 880, not the spec's 720: the two-column hero needs the width, and a
        single container value keeps the header aligned with the hero. Prose
        is still bounded by --measure, not by the column. */
-    --col: 880px;
+    /* Wider than the original 880 so the headshot + topology column can sit
+       beside copy without crushing the measure. Prose stays on --measure. */
+    --col: 960px;
 
     /* diagram-only tones, deliberately below body-text contrast */
     --wire:      #262626;
@@ -171,9 +173,16 @@ section { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
     padding: 1.75rem;
     margin-bottom: 1.25rem;
     background: var(--surface);
-    transition: border-color var(--dur) ease;
+    transition: border-color var(--dur) ease, transform var(--dur) ease, box-shadow var(--dur) ease;
 }
 .system:hover { border-color: var(--hairline-lit); }
+.system--interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+.system--interactive.is-open {
+    border-color: var(--hairline-lit);
+}
 .system--lead { padding: 2.25rem; }
 .system h3 { margin-bottom: 0.75rem; }
 .system-thesis { color: var(--text); }
@@ -294,11 +303,27 @@ body::before {
 /* ---- hero ---- */
 .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 240px;
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    gap: 3rem;
     align-items: start;
 }
 .hero-copy { min-width: 0; }
+
+.hero-portrait {
+    margin: 0 0 1.25rem;
+    border: 1px solid var(--hairline-lit);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    aspect-ratio: 1 / 1;
+    max-width: 280px;
+}
+.hero-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
 .ident-anchor { color: var(--text); }
 .ident-sep { color: var(--hairline-lit); margin: 0 0.4em; }
@@ -511,14 +536,101 @@ body::before {
 .system-tech { padding-top: 1.5rem; }
 .system-evidence { color: var(--text-muted); }
 
+.system-panel {
+    margin-top: 0.5rem;
+}
+.system-panel[hidden] { display: none; }
+.system-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+}
+.system-toggle {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline-lit);
+    border-radius: 999px;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    transition: color var(--dur) ease, border-color var(--dur) ease, background-color var(--dur) ease;
+}
+.system-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.system-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.8125rem;
+}
+.system-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ---- presence ---- */
+.presence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+.presence-card {
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 1.25rem 1.35rem;
+    transition: border-color var(--dur) ease, transform var(--dur) ease;
+}
+.presence-card:hover {
+    border-color: var(--hairline-lit);
+    transform: translateY(-2px);
+}
+.presence-kicker {
+    margin: 0 0 0.65rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.presence-card h3 {
+    margin-bottom: 0.65rem;
+    font-size: 1rem;
+}
+.presence-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
 /* ---- narrow viewports ----
    The topology collapses rather than compressing: it moves below the copy and
    the boundary captions drop out (too tight against the labels at this
    width), while the spine and all six layers survive. */
 @media (max-width: 819px) {
     .hero-grid { grid-template-columns: 1fr; gap: 0; }
-    .hero-visual { max-width: 300px; margin-top: 3rem; }
+    .hero-visual { max-width: 320px; margin-top: 2.5rem; }
+    .hero-portrait { max-width: 220px; }
     .topo-bound-label { display: none; }
+    .presence-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 980px) and (min-width: 820px) {
+    .presence-grid { grid-template-columns: 1fr 1fr; }
 }
 
 /* The labelled matrix entry is ~56px wider than the bare glyph it replaced,

@@ -104,6 +104,7 @@
     var ENTRIES = [
         { label: 'Projects & research', hint: 'section', href: '#projects' },
         { label: 'Experience', hint: 'section', href: '#experience' },
+        { label: 'Presence & community', hint: 'section', href: '#presence' },
         { label: 'Skills & credentials', hint: 'section', href: '#skills' },
         { label: 'Contact', hint: 'section', href: '#contact' },
         { label: 'Open resume', hint: 'file', href: '/assets/files/Akbar_Resume.pdf?v=resume-20261207' },
@@ -317,4 +318,37 @@
             open();
         }
     });
+})();
+
+/* ---- expandable system cards ---- */
+(function () {
+    'use strict';
+
+    var cards = document.querySelectorAll('[data-expandable]');
+    for (var i = 0; i < cards.length; i++) {
+        (function (card) {
+            var toggle = card.querySelector('.system-toggle');
+            var panel = card.querySelector('.system-panel');
+            if (!toggle || !panel) return;
+
+            toggle.addEventListener('click', function () {
+                var open = toggle.getAttribute('aria-expanded') === 'true';
+                var next = !open;
+                toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+                if (next) {
+                    panel.hidden = false;
+                    card.classList.add('is-open');
+                    toggle.textContent = toggle.textContent.indexOf('system') !== -1
+                        ? 'Hide system map'
+                        : 'Hide evidence';
+                } else {
+                    panel.hidden = true;
+                    card.classList.remove('is-open');
+                    toggle.textContent = toggle.textContent.indexOf('system') !== -1
+                        ? 'Show system map'
+                        : 'Show evidence';
+                }
+            });
+        })(cards[i]);
+    }
 })();
