@@ -1,12 +1,11 @@
-# Approach 2 experiment
+# HQ app (Vite + React)
 
-Identity-first React portfolio (Vite + R3F). **Not** the live `akaman.dev/` root.
+Source for the live `akaman.dev` React HQ.
 
 ```bash
-cd app
 npm install
-npm run dev
+npm run dev      # local
+npm run build    # → dist/ ; sync ../build + ../index.html for Pages
 ```
 
-- Production build: `npm run build` → `dist/`
-- Live cutover is a separate, explicit step after QA approval
+Stack: React, TypeScript, R3F desk scene, scroll-buddy Bit, header TopBarRunner.
