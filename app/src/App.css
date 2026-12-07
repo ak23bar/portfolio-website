@@ -553,14 +553,12 @@
 
 .about-body {
   margin: 1rem 0 0;
-  color: var(--text-muted);
   max-width: 42rem;
+  color: var(--text-muted);
 }
 
-.about-body--lead:first-of-type {
+.about-standalone .section-label + .about-body {
   margin-top: 1.15rem;
-  color: var(--text);
-  font-size: 1.05rem;
 }
 
 .about-signoff {

@@ -7,7 +7,7 @@ export function AboutTeaser() {
       <div className="wrap about-standalone">
         <h2 className="section-label">about</h2>
         {about.paragraphs.map((p) => (
-          <p key={p.slice(0, 32)} className="about-body about-body--lead">
+          <p key={p.slice(0, 32)} className="about-body">
             {p}
           </p>
         ))}
