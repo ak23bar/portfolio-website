@@ -162,38 +162,25 @@
   color: var(--accent);
 }
 
-/* ---- hero: full-bleed graph + floating identity panel ---- */
+/* ---- hero: JS-Mastery-style copy | 3D split ---- */
 .hero {
   position: relative;
-  min-height: min(88vh, 820px);
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(2rem, 1.5rem + 2vw, 3.5rem);
   border-bottom: 1px solid var(--hairline);
   overflow: hidden;
+}
+
+.hero-layout {
   display: grid;
-  align-items: end;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  align-items: center;
+  min-height: min(72vh, 680px);
 }
 
-.hero-bleed {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero-overlay {
+.hero-copy {
   position: relative;
-  z-index: 1;
-  padding-block: clamp(4.5rem, 3rem + 6vw, 7rem) clamp(2rem, 1.5rem + 3vw, 3.5rem);
-  display: flex;
-  align-items: flex-end;
-}
-
-.hero-panel {
-  width: min(100%, 34rem);
-  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  border: 1px solid rgba(126, 231, 135, 0.18);
-  border-radius: 16px;
-  background: rgba(8, 10, 8, 0.72);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  z-index: 2;
 }
 
 .hero-eyebrow {
@@ -208,13 +195,13 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .hero-brand {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.5rem);
+  font-size: clamp(2.3rem, 1.6rem + 2.8vw, 3.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -228,20 +215,26 @@
 
 .hero-thesis {
   margin: 0;
-  max-width: 38ch;
-  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+  max-width: 36ch;
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
   line-height: 1.5;
-  color: var(--text);
 }
 
 .hero-actions {
   list-style: none;
-  margin: 1.5rem 0 0;
+  margin: 1.6rem 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem 0.85rem;
   align-items: center;
+}
+
+.hero-hint {
+  margin: 1.25rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
 }
 
 .hero-portrait {
@@ -262,13 +255,21 @@
   object-fit: cover;
 }
 
-.hero-canvas {
+.hero-3d {
+  margin: 0;
   position: relative;
+  min-width: 0;
+}
+
+.hero-canvas {
   width: 100%;
-  height: 100%;
-  min-height: min(88vh, 820px);
+  height: clamp(320px, 52vh, 560px);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
   overflow: hidden;
-  background: #070807;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(126, 231, 135, 0.08), transparent 55%),
+    #070807;
 }
 
 .hero-canvas--fallback {
@@ -283,26 +284,15 @@
   height: 100% !important;
 }
 
-.hero-canvas-caption {
-  position: absolute;
-  right: clamp(1rem, 2vw, 2rem);
-  bottom: clamp(1rem, 2vw, 2rem);
-  display: grid;
-  gap: 0.35rem;
-  text-align: right;
+.hero-3d-caption {
+  margin: 0.75rem 0 0;
   font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
-  color: var(--accent);
-  pointer-events: none;
-}
-
-.hero-canvas-caption-sub {
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  text-align: right;
 }
 
-/* ---- accomplishments: branching proof rail ---- */
+/* ---- accomplishments ---- */
 .accomplishments {
   padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 }
@@ -478,36 +468,22 @@
 
 /* ---- responsive ---- */
 @media (max-width: 900px) {
-  .hero {
-    min-height: auto;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero-bleed {
-    position: relative;
-    inset: auto;
-    order: 2;
-    min-height: 320px;
-  }
-
-  .hero-overlay {
-    order: 1;
-    padding-block: 2rem 1rem;
+  .hero-layout {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 1.5rem;
   }
 
   .hero-canvas {
-    min-height: 320px;
-    height: 42vh;
+    height: clamp(280px, 48vh, 420px);
   }
 
-  .hero-canvas-caption {
-    right: 1rem;
-    bottom: 0.85rem;
+  .hero-3d-caption {
+    text-align: left;
   }
 
-  .hero-panel {
-    width: 100%;
+  .hero-thesis {
+    max-width: none;
   }
 }
 

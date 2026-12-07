@@ -1,4 +1,10 @@
-import { motion } from 'framer-motion'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef } from 'react'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const items = [
   {
@@ -28,34 +34,49 @@ const items = [
   },
 ]
 
-type Props = { reducedMotion: boolean }
+export function Accomplishments() {
+  const reducedMotion = usePrefersReducedMotion()
+  const root = useRef<HTMLElement>(null)
 
-export function Accomplishments({ reducedMotion }: Props) {
+  useGSAP(
+    () => {
+      if (reducedMotion || !root.current) return
+      const itemsEl = gsap.utils.toArray<HTMLElement>('.acc-item')
+      itemsEl.forEach((el) => {
+        gsap.from(el, {
+          y: 36,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        })
+      })
+    },
+    { dependencies: [reducedMotion], scope: root },
+  )
+
   return (
-    <section id="accomplishments" className="accomplishments">
+    <section id="accomplishments" className="accomplishments" ref={root}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="section-label">accomplishments</h2>
           <p className="section-lede">
-            The branches under the orchestrator — ownership, evaluation, research, teaching, and
-            community — before any project list.
+            Proof under the orchestrator — ownership, evaluation, research, teaching, and community —
+            before any project list.
           </p>
         </div>
 
         <ol className="acc-list">
-          {items.map((item, index) => (
-            <motion.li
-              key={item.kicker}
-              className="acc-item"
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 0.45, delay: index * 0.05 }}
-            >
+          {items.map((item) => (
+            <li key={item.kicker} className="acc-item">
               <p className="acc-kicker mono">{item.kicker}</p>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-            </motion.li>
+            </li>
           ))}
         </ol>
       </div>

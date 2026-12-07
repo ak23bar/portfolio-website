@@ -1,4 +1,10 @@
-import { motion } from 'framer-motion'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef } from 'react'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const work = [
   {
@@ -21,29 +27,42 @@ const work = [
   },
 ]
 
-type Props = { reducedMotion: boolean }
+export function SelectedWork() {
+  const reducedMotion = usePrefersReducedMotion()
+  const root = useRef<HTMLElement>(null)
 
-export function SelectedWork({ reducedMotion }: Props) {
+  useGSAP(
+    () => {
+      if (reducedMotion || !root.current) return
+      gsap.from('.work-item', {
+        y: 28,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top 80%',
+        },
+      })
+    },
+    { dependencies: [reducedMotion], scope: root },
+  )
+
   return (
-    <section id="work" className="work">
+    <section id="work" className="work" ref={root}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="section-label">selected work</h2>
           <p className="section-lede">
-            Supporting evidence — systems that illustrate the accomplishments above. Not the whole story.
+            Supporting evidence — systems that illustrate the accomplishments above. Not the whole
+            story.
           </p>
         </div>
 
         <ul className="work-list">
-          {work.map((item, index) => (
-            <motion.li
-              key={item.title}
-              className="work-item"
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8% 0px' }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-            >
+          {work.map((item) => (
+            <li key={item.title} className="work-item">
               <span className="work-index mono">{item.index}</span>
               <div className="work-body">
                 <h3>{item.title}</h3>
@@ -57,7 +76,7 @@ export function SelectedWork({ reducedMotion }: Props) {
               >
                 repo →
               </a>
-            </motion.li>
+            </li>
           ))}
         </ul>
 
