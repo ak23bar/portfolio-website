@@ -1186,7 +1186,7 @@ ${results.map(r => `<span style="color: #ffffff;">${r}</span>`).join('\n')}
         const target = args[0];
         const links = {
             github: 'https://github.com/ak23bar',
-            linkedin: 'https://linkedin.com/in/akbar-aman-94b1b6263',
+            linkedin: 'https://www.linkedin.com/in/akbar-aman',
             email: 'mailto:akbaraman797@gmail.com'
         };
         
@@ -1212,7 +1212,7 @@ ${results.map(r => `<span style="color: #ffffff;">${r}</span>`).join('\n')}
     },
 
     linkedin: () => {
-        window.open('https://linkedin.com/in/akbar-aman-94b1b6263', '_blank');
+        window.open('https://www.linkedin.com/in/akbar-aman', '_blank');
         return 'Opening LinkedIn profile...';
     },
 
@@ -1222,12 +1222,12 @@ ${results.map(r => `<span style="color: #ffffff;">${r}</span>`).join('\n')}
     },
 
     resume: () => {
-        window.open('/assets/files/Akbar_Resume.pdf?v=resume-20261207', '_blank');
+        window.open('/assets/files/Akbar_Resume.pdf?v=linkedin-20261207', '_blank');
         return 'Opening resume PDF...';
     },
 
     cv: () => {
-        window.open('/assets/files/Akbar_Resume.pdf?v=resume-20261207', '_blank');
+        window.open('/assets/files/Akbar_Resume.pdf?v=linkedin-20261207', '_blank');
         return 'Opening CV PDF...';
     },
 
@@ -1359,7 +1359,7 @@ const aiResponses = [
     { keywords: ['skills', 'technical', 'programming', 'languages'], response: 'Technical expertise includes: Python, C++, C, JavaScript, Java, ARM Assembly, MATLAB, AI/ML frameworks (PyTorch, TensorFlow), Linux, FastAPI, Docker, AWS, circuit design, and signal processing.' },
     { keywords: ['education', 'degree', 'university', 'school'], response: 'Akbar is pursuing Computer Engineering at the University of Illinois Chicago, with coursework spanning computer and networked systems, digital systems and VLSI, data science, mathematics, and embedded systems.' },
     { keywords: ['projects', 'portfolio', 'code', 'github'], response: 'Key projects include SAGE for governed agent orchestration, full-stack MLS property platform, CodeLingo, quantitative ML research work, hls4ml FPGA projects, DSA implementations, embedded systems, and independent tools. Check his GitHub: ak23bar' },
-    { keywords: ['contact', 'email', 'reach', 'hire'], response: 'Contact Akbar at akbaraman797@gmail.com for opportunities, collaborations, or his resume. Also available on LinkedIn (akbar-aman-94b1b6263) and GitHub (ak23bar).' },
+    { keywords: ['contact', 'email', 'reach', 'hire'], response: 'Contact Akbar at akbaraman797@gmail.com for opportunities, collaborations, or his resume. Also available on LinkedIn (akbar-aman) and GitHub (ak23bar).' },
     { keywords: ['ai', 'machine learning', 'ml', 'deep learning'], response: 'Akbar has AI/ML experience across enterprise AI enablement, red-team evaluation, RAG systems, LLM APIs, recommendation interfaces, quantitative ML research, and computer vision workflows.' },
     { keywords: ['teaching', 'mentor', 'instructor'], response: 'Akbar is actively involved in technical education through engineering mentorship, private tutoring, coding instruction, curriculum design, and student project guidance.' },
     { keywords: ['matrix', 'linux', 'terminal'], response: 'Welcome to the Matrix! This portfolio showcases Akbar\'s love for Linux and terminal environments. Try the interactive terminal (CLI icon) for system commands, or explore the Matrix-themed interface.' },
@@ -1484,7 +1484,7 @@ function scrollToContact() {
 }
 
 function downloadResume() {
-    window.open('/assets/files/Akbar_Resume.pdf?v=resume-20261207', '_blank');
+    window.open('/assets/files/Akbar_Resume.pdf?v=linkedin-20261207', '_blank');
     return 'Opening resume PDF...';
 }
 

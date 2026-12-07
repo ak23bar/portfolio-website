@@ -310,13 +310,14 @@ body::before {
 .hero-copy { min-width: 0; }
 
 .hero-portrait {
+    /* Keep the portrait secondary to the work; small and quiet. */
     margin: 0 0 1.25rem;
-    border: 1px solid var(--hairline-lit);
-    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
     overflow: hidden;
     background: var(--surface);
     aspect-ratio: 1 / 1;
-    max-width: 280px;
+    max-width: 160px;
 }
 .hero-portrait img {
     display: block;
@@ -624,7 +625,7 @@ body::before {
 @media (max-width: 819px) {
     .hero-grid { grid-template-columns: 1fr; gap: 0; }
     .hero-visual { max-width: 320px; margin-top: 2.5rem; }
-    .hero-portrait { max-width: 220px; }
+    .hero-portrait { max-width: 120px; }
     .topo-bound-label { display: none; }
     .presence-grid { grid-template-columns: 1fr; }
 }

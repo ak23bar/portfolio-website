@@ -107,7 +107,7 @@
         { label: 'Presence & community', hint: 'section', href: '#presence' },
         { label: 'Skills & credentials', hint: 'section', href: '#skills' },
         { label: 'Contact', hint: 'section', href: '#contact' },
-        { label: 'Open resume', hint: 'file', href: '/assets/files/Akbar_Resume.pdf?v=resume-20261207' },
+        { label: 'Open resume', hint: 'file', href: '/assets/files/Akbar_Resume.pdf?v=linkedin-20261207' },
         { label: 'Copy email address', hint: 'copy', copy: 'akbaraman797@gmail.com' },
         { label: 'GitHub', hint: 'external', href: 'https://github.com/ak23bar' },
         { label: 'LinkedIn', hint: 'external', href: 'https://www.linkedin.com/in/akbar-aman' },

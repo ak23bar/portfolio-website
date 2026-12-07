@@ -162,7 +162,7 @@ See `LICENSE` for details.
 
 ## Contact
 
-For questions or collaboration, reach out via [LinkedIn](https://linkedin.com/in/akbaraman) or email (see website).
+For questions or collaboration, reach out via [LinkedIn](https://www.linkedin.com/in/akbar-aman) or email (see website).
 
 ---
 
