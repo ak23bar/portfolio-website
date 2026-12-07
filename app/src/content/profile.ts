@@ -7,22 +7,20 @@ export const profile = {
   thesis:
     "I'm a computer engineer working across artificial intelligence, computing infrastructure, research, and entrepreneurship. I care about building reliable systems, exploring difficult ideas, and connecting technology with meaningful opportunities for people and organizations.",
   support:
-    'My work spans enterprise AI, independent research, hardware/software co-design, education, and community engagement. I like sitting at the boundary between silicon, software, and the people who have to operate what ships.',
-  lanes: [
-    {
-      label: 'Now',
-      body: 'Enterprise AI systems, agent infrastructure, and finishing Computer Engineering at UIC (Math minor · May 2027).',
-    },
-    {
-      label: 'Research',
-      body: 'FPGA-accelerated ML, distributed AI, and hardware/software co-design — from NSF REUs to CERN-linked programs.',
-    },
-    {
-      label: 'People',
-      body: 'Teaching assistant and Engineering Success Mentor at UIC; Global Shapers Chicago Hub contributor.',
-    },
+    'My work spans enterprise AI, independent research, hardware/software co-design, education, and community engagement.',
+  deskInvite:
+    'The scene on the right is interactive. Open a desk layer for a short technical note — or sit down when you want the arcade.',
+  principles: [
+    'Prefer systems people can run on a Monday over demos that only work on stage.',
+    'Trace failures from silicon and networks up through agents — not just the happy path.',
+    'If I cannot teach it clearly, I do not understand it well enough yet.',
   ],
-  brandLine: 'Building systems. Exploring ideas. Connecting people.',
+  askAbout: [
+    { label: 'what I’m doing now', href: '#now' },
+    { label: 'selected work', href: '#work' },
+    { label: 'recognition', href: '#recognition' },
+    { label: 'impact', href: '#impact' },
+  ],
   email: 'akbaraman797@gmail.com',
   links: {
     github: 'https://github.com/ak23bar',

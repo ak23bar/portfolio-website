@@ -153,15 +153,23 @@ export function Hero() {
           </div>
           <p className="hero-thesis">{profile.thesis}</p>
           <p className="hero-support">{profile.support}</p>
-          <dl className="hero-lanes">
-            {profile.lanes.map((lane) => (
-              <div key={lane.label} className="hero-lane">
-                <dt className="mono">{lane.label}</dt>
-                <dd>{lane.body}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="hero-brandline mono">{profile.brandLine}</p>
+          <aside className="hero-aside">
+            <p className="hero-aside-kicker mono">At this desk</p>
+            <p className="hero-aside-body">{profile.deskInvite}</p>
+            <ol className="hero-principles">
+              {profile.principles.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ol>
+            <p className="hero-ask-label mono">Ask me about</p>
+            <ul className="hero-ask">
+              {profile.askAbout.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
           <ul className="hero-actions">
             <li>
               <a className="btn btn-primary" href="#now">
