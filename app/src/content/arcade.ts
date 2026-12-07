@@ -1,4 +1,4 @@
-export type ArcadeGameId = 'runner' | 'snake' | 'tiles'
+export type ArcadeGameId = 'runner' | 'snake' | 'packets' | 'cache' | 'agents'
 
 export type ArcadeGameMeta = {
   id: ArcadeGameId
@@ -21,9 +21,21 @@ export const arcadeGames: ArcadeGameMeta[] = [
     status: 'live',
   },
   {
-    id: 'tiles',
-    title: 'Merge Board',
-    blurb: 'Slide and merge powers of two.',
+    id: 'packets',
+    title: 'Packet Sort',
+    blurb: 'Route TCP, UDP, RPC, and agent messages into the right lane.',
+    status: 'live',
+  },
+  {
+    id: 'cache',
+    title: 'Cache Hit',
+    blurb: 'Keep the working set hot. Misses cost score.',
+    status: 'live',
+  },
+  {
+    id: 'agents',
+    title: 'Agent Loop',
+    blurb: 'Order search, code, and verify before the budget hits zero.',
     status: 'live',
   },
 ]

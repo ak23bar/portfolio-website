@@ -7,8 +7,14 @@ const RunnerGame = lazy(() =>
 const SnakeGame = lazy(() =>
   import('./SnakeGame').then((m) => ({ default: m.SnakeGame })),
 )
-const TilesGame = lazy(() =>
-  import('./TilesGame').then((m) => ({ default: m.TilesGame })),
+const PacketSortGame = lazy(() =>
+  import('./PacketSortGame').then((m) => ({ default: m.PacketSortGame })),
+)
+const CacheHitGame = lazy(() =>
+  import('./CacheHitGame').then((m) => ({ default: m.CacheHitGame })),
+)
+const AgentLoopGame = lazy(() =>
+  import('./AgentLoopGame').then((m) => ({ default: m.AgentLoopGame })),
 )
 
 type Props = {
@@ -69,7 +75,13 @@ export function DeskArcade({ open, onClose }: Props) {
             <Suspense fallback={<p className="mono desk-arcade-loading">booting cabinet…</p>}>
               {meta.id === 'runner' ? <RunnerGame active={open && selected === 'runner'} /> : null}
               {meta.id === 'snake' ? <SnakeGame active={open && selected === 'snake'} /> : null}
-              {meta.id === 'tiles' ? <TilesGame active={open && selected === 'tiles'} /> : null}
+              {meta.id === 'packets' ? (
+                <PacketSortGame active={open && selected === 'packets'} />
+              ) : null}
+              {meta.id === 'cache' ? <CacheHitGame active={open && selected === 'cache'} /> : null}
+              {meta.id === 'agents' ? (
+                <AgentLoopGame active={open && selected === 'agents'} />
+              ) : null}
             </Suspense>
           ) : (
             <p className="mono desk-arcade-loading">cabinet reserved · coming soon</p>

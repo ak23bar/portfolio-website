@@ -161,14 +161,15 @@ export function Hero() {
                 <li key={line}>{line}</li>
               ))}
             </ol>
-            <p className="hero-ask-label mono">Ask me about</p>
-            <ul className="hero-ask">
-              {profile.askAbout.map((item) => (
-                <li key={item.href}>
+            <p className="hero-ask mono">
+              <span className="hero-ask-label">Ask me about</span>
+              {profile.askAbout.map((item, i) => (
+                <span key={item.href} className="hero-ask-item">
+                  {i > 0 ? <span className="hero-ask-sep" aria-hidden="true"> · </span> : null}
                   <a href={item.href}>{item.label}</a>
-                </li>
+                </span>
               ))}
-            </ul>
+            </p>
           </aside>
           <ul className="hero-actions">
             <li>
