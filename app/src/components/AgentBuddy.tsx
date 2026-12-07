@@ -4,8 +4,8 @@ import 'scroll-buddy/style.css'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 /**
- * Scroll-driven agent mascot (scroll-buddy "bit": tiny server/agent unit).
- * Inspired by https://github.com/ali-saad-khan/scroll-buddy
+ * Scroll-driven agent mascot (scroll-buddy "bit").
+ * https://github.com/ali-saad-khan/scroll-buddy
  */
 export function AgentBuddy() {
   const reducedMotion = usePrefersReducedMotion()
@@ -22,11 +22,11 @@ export function AgentBuddy() {
       size: 42,
       idleWaveMs: 2800,
       colors: {
-        main: '#d4a574',
-        accent: '#7eb6d9',
-        ink: '#14161a',
-        bg: '#22262e',
-        warn: '#e8b886',
+        main: '#7eb6d9',
+        accent: '#9cc9e6',
+        ink: '#12151a',
+        bg: '#1e2430',
+        warn: '#9cc9e6',
         trace: 'transparent',
       },
       reactions: [

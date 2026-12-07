@@ -12,9 +12,9 @@ const HeroScene = lazy(() =>
 export function Hero() {
   const reducedMotion = usePrefersReducedMotion()
   const root = useRef<HTMLElement>(null)
-  const stageRef = useRef<HTMLDivElement>(null)
   const [activeId, setActiveId] = useState<string | null>('agents')
   const [fullscreen, setFullscreen] = useState(false)
+  const [seated, setSeated] = useState(false)
 
   const detail = useMemo(() => {
     if (!activeId) return deskDefault
@@ -58,7 +58,31 @@ export function Hero() {
     }
   }, [fullscreen])
 
-  const select = (id: string) => setActiveId(id || null)
+  const select = (id: string) => {
+    setActiveId(id || null)
+    if (id) setSeated(true)
+  }
+
+  const panel = (
+    <div className={fullscreen ? 'desk-panel desk-panel--overlay' : 'desk-panel'}>
+      <p className="desk-panel-kicker mono">{'label' in detail ? detail.label : 'Explore'}</p>
+      <h2 className="desk-panel-title">{detail.title}</h2>
+      <p className="desk-panel-body">{detail.body}</p>
+      <ul className="desk-hotspot-list" aria-label="Desk layers">
+        {deskHotspots.map((h) => (
+          <li key={h.id}>
+            <button
+              type="button"
+              className={activeId === h.id ? 'is-active' : undefined}
+              onClick={() => select(h.id)}
+            >
+              {h.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 
   return (
     <section id="top" className="hero" ref={root}>
@@ -102,18 +126,23 @@ export function Hero() {
         </header>
 
         <figure className="hero-3d">
-          <div
-            ref={stageRef}
-            className={fullscreen ? 'hero-stage hero-stage--full' : 'hero-stage'}
-          >
+          <div className={fullscreen ? 'hero-stage hero-stage--full' : 'hero-stage'}>
             <div className="hero-stage-toolbar">
+              <button
+                type="button"
+                className="desk-tool-btn mono"
+                onClick={() => setSeated((v) => !v)}
+                aria-pressed={seated}
+              >
+                {seated ? 'Step back' : 'Sit at desk'}
+              </button>
               <button
                 type="button"
                 className="desk-tool-btn mono"
                 onClick={() => setFullscreen((v) => !v)}
                 aria-pressed={fullscreen}
               >
-                {fullscreen ? 'Exit fullscreen' : 'Fullscreen desk'}
+                {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
               </button>
             </div>
             <Suspense fallback={<div className="hero-canvas hero-canvas--fallback" />}>
@@ -121,56 +150,15 @@ export function Hero() {
                 <HeroScene
                   reducedMotion={reducedMotion}
                   activeId={activeId}
+                  seated={seated}
                   onSelect={select}
+                  onSit={() => setSeated(true)}
                 />
               </div>
             </Suspense>
-            {fullscreen ? (
-              <div className="desk-panel desk-panel--overlay">
-                <p className="desk-panel-kicker mono">
-                  {'label' in detail ? detail.label : 'Explore'}
-                </p>
-                <h2 className="desk-panel-title">{detail.title}</h2>
-                <p className="desk-panel-body">{detail.body}</p>
-                <ul className="desk-hotspot-list" aria-label="Desk layers">
-                  {deskHotspots.map((h) => (
-                    <li key={h.id}>
-                      <button
-                        type="button"
-                        className={activeId === h.id ? 'is-active' : undefined}
-                        onClick={() => setActiveId(h.id)}
-                      >
-                        {h.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            {fullscreen ? panel : null}
           </div>
-
-          {!fullscreen ? (
-            <figcaption className="desk-panel">
-              <p className="desk-panel-kicker mono">
-                {'label' in detail ? detail.label : 'Explore'}
-              </p>
-              <h2 className="desk-panel-title">{detail.title}</h2>
-              <p className="desk-panel-body">{detail.body}</p>
-              <ul className="desk-hotspot-list" aria-label="Desk layers">
-                {deskHotspots.map((h) => (
-                  <li key={h.id}>
-                    <button
-                      type="button"
-                      className={activeId === h.id ? 'is-active' : undefined}
-                      onClick={() => setActiveId(h.id)}
-                    >
-                      {h.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </figcaption>
-          ) : null}
+          {!fullscreen ? <figcaption>{panel}</figcaption> : null}
         </figure>
       </div>
     </section>

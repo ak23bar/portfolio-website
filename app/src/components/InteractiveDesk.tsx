@@ -4,13 +4,14 @@ import { useRef, type ReactNode } from 'react'
 import type { Group, Mesh } from 'three'
 import * as THREE from 'three'
 
-const ACCENT = '#d4a574'
-const COOL = '#7eb6d9'
+const BLUE = '#7eb6d9'
 
 type Props = {
   animate: boolean
   activeId: string | null
+  seated: boolean
   onSelect: (id: string) => void
+  onSit: () => void
 }
 
 function Hotspot({
@@ -44,104 +45,143 @@ function Hotspot({
       {children}
       {active ? (
         <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.42, 0.5, 48]} />
-          <meshBasicMaterial color={ACCENT} transparent opacity={0.7} />
+          <ringGeometry args={[0.38, 0.46, 48]} />
+          <meshBasicMaterial color={BLUE} transparent opacity={0.65} />
         </mesh>
       ) : null}
     </group>
   )
 }
 
-export function InteractiveDesk({ animate, activeId, onSelect }: Props) {
+export function InteractiveDesk({ animate, activeId, seated, onSelect, onSit }: Props) {
   const stage = useRef<Group>(null)
   const screenGlow = useRef<Mesh>(null)
+  const keys = useRef<Group>(null)
 
   useFrame(({ clock, pointer }) => {
     if (!stage.current) return
+    const tilt = seated ? 0.08 : 0.18
     stage.current.rotation.y = THREE.MathUtils.lerp(
       stage.current.rotation.y,
-      pointer.x * 0.22,
+      pointer.x * tilt,
       0.05,
     )
     stage.current.rotation.x = THREE.MathUtils.lerp(
       stage.current.rotation.x,
-      -0.18 + pointer.y * -0.06,
+      (seated ? -0.08 : -0.14) + pointer.y * -0.05,
       0.05,
     )
 
     if (animate && screenGlow.current) {
       const mat = screenGlow.current.material as THREE.MeshStandardMaterial
-      mat.emissiveIntensity = 0.45 + Math.sin(clock.getElapsedTime() * 1.8) * 0.1
+      mat.emissiveIntensity = 0.5 + Math.sin(clock.getElapsedTime() * 1.8) * 0.12
+    }
+
+    if (animate && keys.current && (activeId === 'systems' || seated)) {
+      keys.current.children.forEach((child, i) => {
+        child.position.y = 0.07 + Math.max(0, Math.sin(clock.getElapsedTime() * 6 + i) * 0.012)
+      })
     }
   })
 
   return (
-    <Float speed={animate ? 0.7 : 0} floatIntensity={animate ? 0.06 : 0} rotationIntensity={0}>
-      <group ref={stage} position={[0, -0.55, 0]} scale={1.35}>
-        {/* Desk top */}
+    <Float
+      speed={animate && !seated ? 0.6 : 0}
+      floatIntensity={animate && !seated ? 0.05 : 0}
+      rotationIntensity={0}
+    >
+      <group ref={stage} position={[0, -0.4, 0]} scale={1.15}>
+        {/* Desk */}
         <mesh position={[0, 0, 0]}>
-          <boxGeometry args={[3.8, 0.12, 2.1]} />
-          <meshStandardMaterial color="#2a241c" metalness={0.25} roughness={0.55} />
+          <boxGeometry args={[3.6, 0.12, 2.0]} />
+          <meshStandardMaterial color="#2a303a" metalness={0.3} roughness={0.5} />
         </mesh>
-        {/* Desk edge */}
-        <mesh position={[0, -0.08, 0.95]}>
-          <boxGeometry args={[3.8, 0.2, 0.14]} />
-          <meshStandardMaterial color="#1f1a14" metalness={0.2} roughness={0.6} />
+        <mesh position={[0, -0.08, 0.9]}>
+          <boxGeometry args={[3.6, 0.18, 0.12]} />
+          <meshStandardMaterial color="#222830" metalness={0.25} roughness={0.55} />
         </mesh>
 
-        {/* Lamp */}
-        <mesh position={[-1.45, 0.55, -0.55]}>
-          <cylinderGeometry args={[0.06, 0.1, 0.08, 16]} />
-          <meshStandardMaterial color="#3a342c" metalness={0.5} roughness={0.4} />
+        {/* Chair - click to sit */}
+        <group
+          position={[0.15, -0.35, 1.15]}
+          onClick={(e) => {
+            e.stopPropagation()
+            onSit()
+          }}
+          onPointerOver={(e) => {
+            e.stopPropagation()
+            document.body.style.cursor = 'pointer'
+          }}
+          onPointerOut={() => {
+            document.body.style.cursor = 'auto'
+          }}
+        >
+          <mesh position={[0, 0.35, 0]}>
+            <boxGeometry args={[0.7, 0.08, 0.65]} />
+            <meshStandardMaterial
+              color={seated ? '#2a3544' : '#252c36'}
+              metalness={0.25}
+              roughness={0.55}
+              emissive={seated ? BLUE : '#000'}
+              emissiveIntensity={seated ? 0.12 : 0}
+            />
+          </mesh>
+          <mesh position={[0, 0.7, -0.28]}>
+            <boxGeometry args={[0.7, 0.7, 0.08]} />
+            <meshStandardMaterial color="#252c36" metalness={0.25} roughness={0.55} />
+          </mesh>
+          <mesh position={[0, 0.05, 0]}>
+            <cylinderGeometry args={[0.06, 0.08, 0.35, 12]} />
+            <meshStandardMaterial color="#1a1f26" metalness={0.5} roughness={0.4} />
+          </mesh>
+          <Text position={[0, 0.42, 0.34]} fontSize={0.06} color={BLUE} anchorX="center">
+            {seated ? 'seated' : 'sit here'}
+          </Text>
+        </group>
+
+        {/* Desk lamp */}
+        <mesh position={[-1.35, 0.5, -0.5]}>
+          <cylinderGeometry args={[0.055, 0.09, 0.07, 16]} />
+          <meshStandardMaterial color="#3a4452" metalness={0.5} roughness={0.4} />
         </mesh>
-        <mesh position={[-1.45, 0.85, -0.55]}>
-          <cylinderGeometry args={[0.025, 0.025, 0.55, 12]} />
-          <meshStandardMaterial color="#4a4338" metalness={0.6} roughness={0.35} />
+        <mesh position={[-1.35, 0.8, -0.5]}>
+          <cylinderGeometry args={[0.022, 0.022, 0.5, 12]} />
+          <meshStandardMaterial color="#4a5566" metalness={0.55} roughness={0.35} />
         </mesh>
-        <mesh position={[-1.45, 1.15, -0.35]} rotation={[0.6, 0, 0]}>
-          <coneGeometry args={[0.18, 0.22, 16]} />
+        <mesh position={[-1.35, 1.08, -0.32]} rotation={[0.55, 0, 0]}>
+          <coneGeometry args={[0.16, 0.2, 16]} />
           <meshStandardMaterial
-            color="#2a2620"
-            emissive={ACCENT}
-            emissiveIntensity={0.35}
+            color="#2a323c"
+            emissive={BLUE}
+            emissiveIntensity={0.28}
             metalness={0.3}
             roughness={0.5}
           />
         </mesh>
-        <pointLight position={[-1.35, 1.0, -0.15]} intensity={0.55} color="#f0d2a8" distance={3} />
-
-        {/* Mug */}
-        <mesh position={[1.35, 0.18, 0.55]}>
-          <cylinderGeometry args={[0.1, 0.09, 0.22, 20]} />
-          <meshStandardMaterial color="#3d4550" metalness={0.15} roughness={0.7} />
-        </mesh>
+        <pointLight position={[-1.25, 0.95, -0.1]} intensity={0.5} color="#cfe8f7" distance={3} />
 
         {/* Hardware tower */}
         <Hotspot
           id="hardware"
           active={activeId === 'hardware'}
-          position={[-1.2, 0.48, -0.2]}
+          position={[-1.15, 0.45, -0.2]}
           onSelect={onSelect}
         >
           <mesh>
-            <boxGeometry args={[0.65, 0.85, 0.8]} />
+            <boxGeometry args={[0.6, 0.8, 0.75]} />
             <meshStandardMaterial
-              color={activeId === 'hardware' ? '#2c3340' : '#252a33'}
+              color={activeId === 'hardware' ? '#2c3644' : '#252c36'}
               metalness={0.55}
               roughness={0.35}
-              emissive={activeId === 'hardware' ? ACCENT : '#000'}
-              emissiveIntensity={activeId === 'hardware' ? 0.18 : 0}
+              emissive={activeId === 'hardware' ? BLUE : '#000'}
+              emissiveIntensity={activeId === 'hardware' ? 0.16 : 0}
             />
           </mesh>
-          <mesh position={[0.33, 0.15, 0]}>
-            <boxGeometry args={[0.03, 0.4, 0.5]} />
-            <meshStandardMaterial color={COOL} emissive={COOL} emissiveIntensity={0.55} />
+          <mesh position={[0.31, 0.12, 0]}>
+            <boxGeometry args={[0.03, 0.38, 0.48]} />
+            <meshStandardMaterial color={BLUE} emissive={BLUE} emissiveIntensity={0.55} />
           </mesh>
-          <mesh position={[0.33, -0.2, 0.15]}>
-            <boxGeometry args={[0.03, 0.08, 0.12]} />
-            <meshStandardMaterial color={ACCENT} emissive={ACCENT} emissiveIntensity={0.7} />
-          </mesh>
-          <Text position={[0, 0.55, 0.41]} fontSize={0.08} color={ACCENT} anchorX="center">
+          <Text position={[0, 0.52, 0.39]} fontSize={0.07} color={BLUE} anchorX="center">
             hardware
           </Text>
         </Hotspot>
@@ -150,27 +190,28 @@ export function InteractiveDesk({ animate, activeId, onSelect }: Props) {
         <Hotspot
           id="systems"
           active={activeId === 'systems'}
-          position={[0.1, 0.12, 0.55]}
+          position={[0.1, 0.11, 0.5]}
           onSelect={onSelect}
         >
           <mesh>
-            <boxGeometry args={[1.55, 0.1, 0.55]} />
+            <boxGeometry args={[1.45, 0.09, 0.5]} />
             <meshStandardMaterial
-              color={activeId === 'systems' ? '#2a3038' : '#232830'}
+              color={activeId === 'systems' ? '#2a333f' : '#232a34'}
               metalness={0.35}
               roughness={0.5}
-              emissive={activeId === 'systems' ? ACCENT : '#000'}
-              emissiveIntensity={activeId === 'systems' ? 0.12 : 0}
+              emissive={activeId === 'systems' ? BLUE : '#000'}
+              emissiveIntensity={activeId === 'systems' ? 0.1 : 0}
             />
           </mesh>
-          {/* keycaps suggestion */}
-          {[-0.45, -0.15, 0.15, 0.45].map((x) => (
-            <mesh key={x} position={[x, 0.07, 0]}>
-              <boxGeometry args={[0.22, 0.03, 0.35]} />
-              <meshStandardMaterial color="#1a1e24" metalness={0.2} roughness={0.6} />
-            </mesh>
-          ))}
-          <Text position={[0, 0.12, 0.02]} fontSize={0.07} color="#9aa3b2" anchorX="center">
+          <group ref={keys}>
+            {[-0.5, -0.25, 0, 0.25, 0.5].map((x) => (
+              <mesh key={x} position={[x, 0.07, 0]}>
+                <boxGeometry args={[0.18, 0.03, 0.32]} />
+                <meshStandardMaterial color="#1a2028" metalness={0.2} roughness={0.6} />
+              </mesh>
+            ))}
+          </group>
+          <Text position={[0, 0.12, 0.02]} fontSize={0.065} color="#93a0b4" anchorX="center">
             systems
           </Text>
         </Hotspot>
@@ -179,75 +220,72 @@ export function InteractiveDesk({ animate, activeId, onSelect }: Props) {
         <Hotspot
           id="agents"
           active={activeId === 'agents'}
-          position={[0.2, 0.72, -0.3]}
+          position={[0.2, 0.68, -0.28]}
           onSelect={onSelect}
         >
-          <mesh position={[0, -0.42, 0.08]}>
-            <boxGeometry args={[0.4, 0.22, 0.28]} />
-            <meshStandardMaterial color="#1e2228" metalness={0.45} roughness={0.4} />
+          <mesh position={[0, -0.4, 0.08]}>
+            <boxGeometry args={[0.38, 0.2, 0.26]} />
+            <meshStandardMaterial color="#1e2430" metalness={0.45} roughness={0.4} />
           </mesh>
           <mesh>
-            <boxGeometry args={[1.55, 0.98, 0.1]} />
-            <meshStandardMaterial color="#181b20" metalness={0.55} roughness={0.3} />
+            <boxGeometry args={[1.45, 0.92, 0.09]} />
+            <meshStandardMaterial color="#171c24" metalness={0.55} roughness={0.3} />
           </mesh>
-          <mesh ref={screenGlow} position={[0, 0, 0.06]}>
-            <planeGeometry args={[1.38, 0.82]} />
+          <mesh ref={screenGlow} position={[0, 0, 0.055]}>
+            <planeGeometry args={[1.28, 0.76]} />
             <meshStandardMaterial
-              color="#12161c"
-              emissive={COOL}
-              emissiveIntensity={0.5}
+              color="#10151c"
+              emissive={BLUE}
+              emissiveIntensity={0.55}
               metalness={0.1}
               roughness={0.45}
             />
           </mesh>
-          <Text position={[0, 0.12, 0.07]} fontSize={0.1} color={ACCENT} anchorX="center">
+          <Text position={[0, 0.12, 0.065]} fontSize={0.09} color={BLUE} anchorX="center">
             agents
           </Text>
-          <Text position={[0, -0.08, 0.07]} fontSize={0.055} color={COOL} anchorX="center">
+          <Text position={[0, -0.06, 0.065]} fontSize={0.05} color="#9cc9e6" anchorX="center">
             akbar@desk
           </Text>
-          <Text position={[0, -0.22, 0.07]} fontSize={0.045} color="#9aa3b2" anchorX="center">
-            click layers to explore
-          </Text>
+          {seated ? (
+            <Text position={[0, -0.22, 0.065]} fontSize={0.04} color="#93a0b4" anchorX="center">
+              click hardware · systems · people
+            </Text>
+          ) : null}
         </Hotspot>
 
-        {/* People notebook + tablet */}
+        {/* People notebook */}
         <Hotspot
           id="people"
           active={activeId === 'people'}
-          position={[1.25, 0.2, 0.15]}
+          position={[1.2, 0.18, 0.15]}
           onSelect={onSelect}
         >
-          <mesh rotation={[0, -0.3, 0]}>
-            <boxGeometry args={[0.65, 0.05, 0.85]} />
+          <mesh rotation={[0, -0.28, 0]}>
+            <boxGeometry args={[0.6, 0.045, 0.8]} />
             <meshStandardMaterial
-              color={activeId === 'people' ? '#3a3428' : '#322c22'}
-              metalness={0.15}
-              roughness={0.65}
-              emissive={activeId === 'people' ? ACCENT : '#000'}
+              color={activeId === 'people' ? '#2e3642' : '#282f3a'}
+              metalness={0.2}
+              roughness={0.6}
+              emissive={activeId === 'people' ? BLUE : '#000'}
               emissiveIntensity={activeId === 'people' ? 0.1 : 0}
             />
           </mesh>
-          <mesh position={[0.5, 0.22, -0.2]} rotation={[0.1, -0.2, 0]}>
-            <boxGeometry args={[0.4, 0.55, 0.06]} />
-            <meshStandardMaterial color="#1c222a" metalness={0.5} roughness={0.35} />
+          <mesh position={[0.48, 0.2, -0.18]} rotation={[0.08, -0.15, 0]}>
+            <boxGeometry args={[0.36, 0.5, 0.05]} />
+            <meshStandardMaterial color="#1c222c" metalness={0.5} roughness={0.35} />
           </mesh>
-          <mesh position={[0.5, 0.22, -0.16]}>
-            <planeGeometry args={[0.32, 0.45]} />
-            <meshStandardMaterial color="#151920" emissive={COOL} emissiveIntensity={0.2} />
-          </mesh>
-          <Text position={[0, 0.14, 0.25]} fontSize={0.07} color="#9aa3b2" anchorX="center">
+          <Text position={[0, 0.12, 0.22]} fontSize={0.065} color="#93a0b4" anchorX="center">
             people
           </Text>
         </Hotspot>
 
-        {/* Cable between tower and monitor (solid, not a floating dot) */}
-        <mesh position={[-0.45, 0.18, -0.15]} rotation={[0, 0, 0.35]}>
-          <cylinderGeometry args={[0.02, 0.02, 0.9, 8]} />
-          <meshStandardMaterial color="#3a3f48" metalness={0.4} roughness={0.5} />
+        <mesh position={[-0.42, 0.16, -0.12]} rotation={[0, 0, 0.32]}>
+          <cylinderGeometry args={[0.018, 0.018, 0.85, 8]} />
+          <meshStandardMaterial color="#3a4452" metalness={0.4} roughness={0.5} />
         </mesh>
 
-        <ContactShadows position={[0, 0.01, 0]} opacity={0.55} scale={9} blur={2.2} far={4} />
+        <ContactShadows position={[0, 0.01, 0]} opacity={0.5} scale={8} blur={2.2} far={4} />
       </group>
     </Float>
   )

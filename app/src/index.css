@@ -1,16 +1,15 @@
 :root {
-  /* Slate + copper: editorial, not Matrix green-on-black */
-  --bg: #14161a;
-  --bg-elevated: #1b1e24;
-  --surface: #22262e;
-  --hairline: #323842;
-  --hairline-lit: #4a5260;
-  --text: #eef0f3;
-  --text-muted: #9aa3b2;
-  --accent: #d4a574;
-  --accent-strong: #e8b886;
-  --accent-dim: rgba(212, 165, 116, 0.14);
-  --cool: #7eb6d9;
+  /* Slate + sky blue: editorial refresh, no Matrix green, no copper */
+  --bg: #12151a;
+  --bg-elevated: #181c23;
+  --surface: #1e2430;
+  --hairline: #2c3442;
+  --hairline-lit: #445066;
+  --text: #eef2f7;
+  --text-muted: #93a0b4;
+  --accent: #7eb6d9;
+  --accent-strong: #9cc9e6;
+  --accent-dim: rgba(126, 182, 217, 0.14);
   --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
   --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -48,10 +47,10 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(48rem 32rem at 10% -6%, rgba(212, 165, 116, 0.08), transparent 68%),
-    radial-gradient(40rem 28rem at 92% 8%, rgba(126, 182, 217, 0.06), transparent 65%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    radial-gradient(48rem 32rem at 12% -6%, rgba(126, 182, 217, 0.09), transparent 68%),
+    radial-gradient(36rem 24rem at 90% 12%, rgba(126, 182, 217, 0.04), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size:
     100% 100%,
     100% 100%,

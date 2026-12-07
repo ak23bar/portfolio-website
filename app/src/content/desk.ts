@@ -34,6 +34,6 @@ export const deskHotspots: DeskHotspot[] = [
 ]
 
 export const deskDefault = {
-  title: 'A desk built like a stack',
-  body: 'Click the chassis, screen, notebook, or side terminal. Each layer is a part of how I work: foundations up through agents and people.',
+  title: 'Walk up to the desk',
+  body: 'Sit in the chair (or use Sit at desk), then click hardware, the keyboard, the monitor, or the notebook. Each layer is part of how I work.',
 } as const
