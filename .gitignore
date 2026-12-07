@@ -41,3 +41,6 @@ yarn-error.log*
 
 # Playwright MCP artifacts
 .playwright-mcp/
+
+# Approach 2 React experiment
+app/dist/
