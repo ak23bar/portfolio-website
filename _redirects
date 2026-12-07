@@ -1,0 +1,2 @@
+# Deep link for the Now page. matrix/ and assets/ remain real static files.
+/now    /index.html   200

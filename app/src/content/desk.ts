@@ -5,35 +5,35 @@ export type DeskHotspot = {
   body: string
 }
 
-/** Clickable desk parts: visitor-facing insights, not a personal résumé. */
+/** Clickable desk parts: technical fun facts aimed at engineers. */
 export const deskHotspots: DeskHotspot[] = [
   {
     id: 'hardware',
     label: 'Hardware',
     title: 'Foundations',
-    body: 'Software never runs on magic. Every model, API, and app eventually becomes voltages, memory, and timing on real silicon. When you understand that layer, bottlenecks stop looking mysterious and start looking like physics.',
+    body: 'Cache misses often cost more than ALU work. A DRAM row buffer hit can be ~10× cheaper than a row miss, which is why tiling, prefetch, and data layout beat “faster code” that thrashes memory. Timing closure is not a compile warning. It is a proof the silicon can meet the clock.',
   },
   {
     id: 'systems',
     label: 'Systems',
     title: 'Infrastructure',
-    body: 'A system is not a pile of services. It is the contracts between them: what fails, what retries, what is durable, and who owns the blast radius. Good infrastructure makes change boring, which is usually the goal.',
+    body: 'At-least-once delivery plus non-idempotent writes is how you invent duplicate charges. CAP is a forced choice under partition, not a slogan. Most “mysterious” production bugs are retries, clocks, or two writers who both thought they were alone.',
   },
   {
     id: 'agents',
     label: 'Agents',
     title: 'Intelligent systems',
-    body: 'An agent is software that can choose tools and take actions. The hard part is rarely the model. It is permission, memory, evaluation, and knowing when a human should stay in the loop before something irreversible happens.',
+    body: 'Tool-calling agents fail like distributed systems: partial execution, stale context, and unsafe side effects. Temperature is not intelligence. Eval harnesses, typed tool schemas, and human gates before irreversible actions are what separate demos from something you can run twice.',
   },
   {
     id: 'people',
     label: 'You',
-    title: 'You are part of the system',
-    body: 'Technology only matters when someone uses it, questions it, or teaches it. If you are exploring this desk, you are already in the loop. Bring a problem, a question, or an idea. The interesting work starts in conversation.',
+    title: 'You are in the loop',
+    body: 'The best debugging tool is still a precise question. If you are reading this, you already changed the system by observing it. Bring a failure mode, a design constraint, or a weird edge case. That is usually where the real engineering starts.',
   },
 ]
 
 export const deskDefault = {
   title: 'Walk up to the desk',
-  body: 'Sit down, then open a layer. Each one is a short insight about how modern systems fit together, from silicon up to the people who use them.',
+  body: 'Sit down, then open a layer. Short technical notes from silicon to agents, written for people who like knowing why systems break.',
 } as const

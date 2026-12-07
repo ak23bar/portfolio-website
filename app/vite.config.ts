@@ -1,7 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// Use /build for hashed bundles so /assets stays free for Matrix + static files.
 export default defineConfig({
   plugins: [react()],
+  build: {
+    assetsDir: 'build',
+  },
 })
