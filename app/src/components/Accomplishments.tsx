@@ -37,8 +37,8 @@ export function Accomplishments({ reducedMotion }: Props) {
         <div className="section-head">
           <h2 className="section-label">accomplishments</h2>
           <p className="section-lede">
-            Proof of who I am in practice — ownership, evaluation, research, teaching, and community —
-            before the project list.
+            The branches under the orchestrator — ownership, evaluation, research, teaching, and
+            community — before any project list.
           </p>
         </div>
 
