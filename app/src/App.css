@@ -239,7 +239,7 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   animation: runner-spin 0.35s linear infinite;
 }
 
-.header-runner-agent[data-pose='car'][data-moving='true'] {
+.header-runner-agent[data-hop='true'] {
   animation: runner-car-hop 0.45s ease-in-out;
 }
 
