@@ -1,9 +1,11 @@
 import { NavLink } from 'react-router-dom'
 import { profile } from '../content/profile'
+import { TopBarRunner } from './TopBarRunner'
 
 export function Header() {
   return (
     <header className="site-header">
+      <TopBarRunner />
       <div className="wrap header-inner">
         <a
           className="wordmark mono"
