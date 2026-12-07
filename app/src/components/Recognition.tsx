@@ -7,8 +7,7 @@ export function Recognition() {
         <div className="section-head">
           <h2 className="section-label">recognition</h2>
           <p className="section-lede">
-            Selected milestones — competitive selection, credentials, community, research, and
-            ventures. Not a trophy wall; an evidence trail.
+            A few selected milestones across speaking, credentials, and competitive programs.
           </p>
         </div>
 

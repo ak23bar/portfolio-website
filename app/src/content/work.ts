@@ -4,7 +4,7 @@ export const selectedWork = [
     layer: 'Agentic AI & governance',
     title: 'SAGE',
     blurb:
-      'Independent research and engineering on governed agentic execution — persistent context, authorization, human gates, and provider-independent infrastructure. Related: SEEM (persistent context plane).',
+      'Independent research and engineering on governed agentic execution: persistent context, authorization, human gates, and provider-independent infrastructure. Related: SEEM (persistent context plane).',
     href: 'https://github.com/AKA-Services/SAGE',
     status: 'Active independent initiative',
   },
@@ -22,7 +22,7 @@ export const selectedWork = [
     layer: 'Hardware acceleration',
     title: 'PocketFilter',
     blurb:
-      'Sponsored senior design: portable FPGA acceleration for real-time nanopore DNA target detection. In development — not a commercial product.',
+      'Sponsored senior design: portable FPGA acceleration for real-time nanopore DNA target detection. In development, not a commercial product.',
     href: 'https://github.com/Team-12R/PocketFilter',
     status: 'In development',
   },

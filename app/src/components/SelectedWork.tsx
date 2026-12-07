@@ -7,7 +7,7 @@ export function SelectedWork() {
         <div className="section-head">
           <h2 className="section-label">selected work &amp; research</h2>
           <p className="section-lede">
-            A curated slice across the stack — governance and agents, applied research, and hardware
+            A curated slice across the stack: governance and agents, applied research, and hardware
             acceleration. Archive lives on Matrix.
           </p>
         </div>

@@ -1,35 +1,22 @@
 export const nowPage = {
   lastUpdated: '2026-12-07',
-  intro:
-    'A short list of what I’m focused on right now — not a full biography.',
+  intro: 'What I’m focused on right now.',
   items: [
     {
-      title: 'Finishing my undergraduate degree',
-      body: 'Senior year in Computer Engineering at UIC, alongside mathematics, applied research, and senior design.',
+      title: 'School and the next chapter',
+      body: 'Finishing Computer Engineering at UIC (expected May 2027) and looking toward aligned full-time roles.',
     },
     {
-      title: 'Engineering enterprise AI',
-      body: 'Continuing a year-round role at AHEAD on governed AI capabilities, technical infrastructure, and enterprise adoption.',
+      title: 'Enterprise AI and independent systems',
+      body: 'Year-round enterprise AI work at AHEAD, plus independent work on SAGE, SEEM, and AKA Services.',
     },
     {
-      title: 'Building SAGE and SEEM',
-      body: 'Exploring persistent context, reliable agentic execution, governance, and independent AI infrastructure.',
+      title: 'Community and research',
+      body: 'Incoming Chicago Hub Shaper contributing to the Global Youth Tech Assembly AI research initiative.',
     },
     {
-      title: 'Developing AKA Services',
-      body: 'Building an independent foundation for technology consulting, AI systems, and entrepreneurship at akaservices.dev.',
-    },
-    {
-      title: 'Contributing to Global Shapers',
-      body: 'Participating in the Chicago Hub incoming cohort and contributing to the Global Youth Tech Assembly AI research initiative. Full membership confirmation expected around January 2027.',
-    },
-    {
-      title: 'Preparing for my next professional chapter',
-      body: 'Exploring aligned full-time engineering opportunities ahead of expected May 2027 graduation.',
-    },
-    {
-      title: 'Continuing technical development',
-      body: 'Recently completed Anthropic Claude Certified Architect and Developer Foundations. Preparing for the Architect Professional exam (scheduled, not yet earned).',
+      title: 'Credentials in progress',
+      body: 'Recently completed Anthropic Architect and Developer Foundations. Preparing for the Architect Professional exam.',
     },
   ],
 } as const
