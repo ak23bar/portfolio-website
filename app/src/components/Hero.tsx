@@ -165,8 +165,27 @@ export function Hero() {
                 <li key={line}>{line}</li>
               ))}
             </ol>
+          </aside>
+          <div className="hero-connect">
+            <p className="hero-connect-label">{profile.askLabel}</p>
+            <ul className="hero-actions">
+              <li>
+                <a className="btn btn-primary" href="#now">
+                  What I&rsquo;m doing now
+                </a>
+              </li>
+              <li>
+                <a className="btn" href={profile.links.resume} target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              </li>
+              <li>
+                <a className="btn-quiet" href="#contact">
+                  Contact
+                </a>
+              </li>
+            </ul>
             <p className="hero-ask">
-              <span className="hero-ask-label">{profile.askLabel}</span>
               {profile.askAbout.map((item, i) => (
                 <span key={item.href} className="hero-ask-item">
                   {i > 0 ? <span className="hero-ask-sep" aria-hidden="true"> · </span> : null}
@@ -174,24 +193,7 @@ export function Hero() {
                 </span>
               ))}
             </p>
-          </aside>
-          <ul className="hero-actions">
-            <li>
-              <a className="btn btn-primary" href="#now">
-                What I&rsquo;m doing now
-              </a>
-            </li>
-            <li>
-              <a className="btn" href={profile.links.resume} target="_blank" rel="noopener noreferrer">
-                Resume
-              </a>
-            </li>
-            <li>
-              <a className="btn-quiet" href="#contact">
-                Contact
-              </a>
-            </li>
-          </ul>
+          </div>
         </header>
 
         <figure className="hero-3d">

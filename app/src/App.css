@@ -292,24 +292,38 @@
   color: var(--accent);
 }
 
-.hero-ask {
-  margin: 0.45rem 0 0;
-  padding-top: 0.55rem;
+.hero-connect {
+  margin-top: auto;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--hairline);
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--text-muted);
+  display: grid;
+  gap: 0.55rem;
 }
 
-.hero-ask-label {
-  display: block;
-  margin-bottom: 0.25rem;
+.hero-connect-label {
+  margin: 0;
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  text-transform: none;
   color: var(--text);
+}
+
+.hero-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.7rem;
+  align-items: center;
+}
+
+.hero-ask {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
 .hero-ask a {
@@ -325,16 +339,6 @@
 
 .hero-ask-sep {
   color: var(--hairline-lit);
-}
-
-.hero-actions {
-  list-style: none;
-  margin: 0;
-  padding: 0.15rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 0.75rem;
-  align-items: center;
 }
 
 .hero-portrait {
@@ -363,6 +367,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 0.55rem;
   height: 100%;
+  min-height: clamp(360px, 58vh, 560px);
 }
 
 .desk-panel {
@@ -423,11 +428,14 @@
 
 .hero-stage {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--hairline);
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg-elevated);
   min-height: 0;
+  height: 100%;
 }
 
 .hero-stage--full,
@@ -475,20 +483,25 @@
 
 .hero-canvas {
   position: relative;
+  flex: 1 1 auto;
   width: 100%;
-  height: clamp(260px, 38vh, 400px);
+  min-height: 0;
+  height: 100%;
   background: #151920;
 }
 
 .hero-stage--full .hero-canvas,
 .hero-stage:fullscreen .hero-canvas,
 .hero-stage:-webkit-full-screen .hero-canvas {
+  flex: 1 1 auto;
   height: 100%;
   min-height: 0;
 }
 
 .hero-canvas-inner,
 .hero-canvas--fallback {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background:
@@ -1118,16 +1131,9 @@
     gap: 0.75rem;
   }
 
-  .hero-actions {
-    margin-top: 0.35rem;
-  }
-
   .hero-3d {
-    height: auto;
-  }
-
-  .hero-canvas {
-    height: clamp(260px, 42vh, 380px);
+    min-height: clamp(300px, 52vh, 440px);
+    height: clamp(300px, 52vh, 440px);
   }
 
   .now-grid {

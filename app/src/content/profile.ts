@@ -19,7 +19,6 @@ export const profile = {
   ],
   askLabel: 'Get to know me',
   askAbout: [
-    { label: "What I'm doing now", href: '#now' },
     { label: 'My work', href: '#work' },
     { label: 'Milestones', href: '#recognition' },
     { label: 'Community & Impact', href: '#impact' },
