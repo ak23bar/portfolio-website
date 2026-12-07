@@ -15,6 +15,7 @@ export const selectedWork = [
     blurb:
       'Faculty-supervised UIC MURL research comparing Minimax and MCTS against verified positions. Research poster completed November 2026.',
     href: 'https://github.com/ak23bar/murl-chess',
+    posterHref: '/MURL_Chess_Research_Poster.pdf',
     status: 'Completed poster',
   },
   {

@@ -25,14 +25,26 @@ export function SelectedWork() {
                 <p>{item.blurb}</p>
                 <p className="work-status mono">{item.status}</p>
               </div>
-              <a
-                className="work-link mono"
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                repo →
-              </a>
+              <div className="work-links">
+                <a
+                  className="work-link mono"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  repo →
+                </a>
+                {'posterHref' in item && item.posterHref ? (
+                  <a
+                    className="work-link mono"
+                    href={item.posterHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    poster →
+                  </a>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>
