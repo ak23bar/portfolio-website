@@ -767,7 +767,7 @@ Try 'help' for command overview</span>`;
         
         const files = [
             { name: 'bio.txt', desc: 'Professional summary', icon: '📄', size: '847B', color: '#FFFFFF' },
-            { name: 'resume.pdf', desc: 'Latest resume document', icon: '📋', size: '122 KB', color: '#FFA500' },
+            { name: 'resume.pdf', desc: 'Latest resume document', icon: '📋', size: '117 KiB', color: '#FFA500' },
             { name: 'skills.json', desc: 'Technical skills data', icon: '🔧', size: '1.2KB', color: '#00CED1' },
             { name: 'current_roles.txt', desc: 'Active professional roles', icon: '💼', size: '543B', color: '#98FB98' },
             { name: 'gpa.txt', desc: 'Academic performance info', icon: '📊', size: '278B', color: '#DDA0DD' }
@@ -966,7 +966,7 @@ Try 'help' for command overview</span>`;
 
         const fileContents = {
             'bio.txt': 'Computer Engineer and entrepreneur building practical software, AI-enabled products, automation workflows, web platforms, and computer engineering systems.\nExperience spans industry, research, teaching, client-facing engineering, and AI evaluation.',
-            'resume.pdf': 'PDF document - /assets/files/Akbar_Resume.pdf\nSize: 122 KB\nRun `resume` to open it',
+            'resume.pdf': 'PDF document - /assets/files/Akbar_Resume.pdf\nSize: 117 KiB\nRun `resume` to open it',
             'current_roles.txt': 'Active Professional Roles:\n• Enterprise AI Intern (Year-Round) - AHEAD\n• Engineering Success Mentor - University of Illinois Chicago',
             'skills.json': '{\n  "languages": ["Python", "C++", "JavaScript", "C", "Java", "ARM Assembly"],\n  "frameworks": ["PyTorch", "TensorFlow", "FastAPI", "Docker", "AWS"],\n  "domains": ["AI/ML", "Embedded Systems", "Web Development", "Computer Vision"],\n  "tools": ["Linux", "Git", "MATLAB", "Altium Designer", "Node.js"]\n}',
             'gpa.txt': 'Academic Performance:\nCurrent GPA: 3.54/4.0\nExpected BS: May 2027\nDean\'s List: Fall 2023, Spring 2024',
