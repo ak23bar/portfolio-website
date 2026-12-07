@@ -858,3 +858,17 @@ nav.scrolled {
     padding-inline-start: 1.25rem;
     overflow-wrap: anywhere;
 }
+
+#certifications .credential-group + .credential-group {
+    margin-top: 1.5rem;
+}
+
+#certifications .credential-group h3 {
+    margin-bottom: 0.5rem;
+}
+
+#certifications .credential-dates {
+    display: block;
+    color: #aaa;
+    font-size: 0.85em;
+}

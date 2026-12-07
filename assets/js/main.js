@@ -4,8 +4,8 @@ const fileSystem = {
     '/about': ['bio.txt', 'skills.json', 'interests.md', 'timeline.log'],
     '/experience': ['current_roles.txt', 'research.txt', 'teaching.txt', 'mentorship.txt'],
     '/education': ['uic.txt', 'coursework.txt', 'gpa.txt', 'degree_plan.txt'],
-    '/projects': ['GPS/', 'Property_Platform/', 'CodeLingo/', 'Quant_ML/', 'Embedded_Systems/'],
-    '/projects/GPS': ['overview.md', 'stack.txt', 'architecture.txt'],
+    '/projects': ['SAGE/', 'Property_Platform/', 'CodeLingo/', 'Quant_ML/', 'Embedded_Systems/'],
+    '/projects/SAGE': ['overview.md', 'stack.txt', 'architecture.txt'],
     '/projects/CodeLingo': ['README.md', 'app.py', 'prompting.md'],
     '/skills': ['programming.txt', 'frameworks.txt', 'tools.txt', 'certifications.txt']
 };
@@ -194,8 +194,8 @@ const enhancedTerminalCommands = {
        <span style="color: #ffffff;">current_roles.txt</span> Current professional positions
        <span style="color: #ffffff;">gpa.txt</span>           Academic performance details
        <span style="color: #ffffff;">README.md</span>         Project documentation (CodeLingo)
-       <span style="color: #ffffff;">overview.md</span>      GPS platform overview
-       <span style="color: #ffffff;">stack.txt</span>        GPS platform stack
+       <span style="color: #ffffff;">overview.md</span>      SAGE platform overview
+       <span style="color: #ffffff;">stack.txt</span>        SAGE technical focus
        <span style="color: #ffffff;">app.py</span>           CodeLingo application entry point
 
 <span style="color: #00ccff;">EXAMPLES</span>
@@ -871,7 +871,7 @@ Try 'help' for command overview</span>`;
 │ │   ├── <span style="color: #ffffff;">gpa.txt</span>                                      │
 │ │   └── <span style="color: #ffffff;">coursework.txt</span>                              │
 │ ├── <span style="color: #00ff41;">📁 projects/</span>       <span style="color: #888888;"># Technical projects</span>       │
-│ │   ├── <span style="color: #00ccff;">🚀 GPS/</span>                                      │
+│ │   ├── <span style="color: #00ccff;">🚀 SAGE/</span>                                      │
 │ │   │   ├── <span style="color: #ffffff;">overview.md</span>                             │
 │ │   │   ├── <span style="color: #ffffff;">stack.txt</span>                               │
 │ │   │   └── <span style="color: #ffffff;">architecture.txt</span>                        │
@@ -956,19 +956,26 @@ Try 'help' for command overview</span>`;
         const file = args[0];
         if (!file) return 'cat: missing file operand\nTry \'cat --help\' for more information.';
         
+        if (file === 'certifications.txt') {
+            return Array.from(document.querySelectorAll('#certifications .credential-group'), group => {
+                const issuer = group.querySelector('h3').textContent;
+                const entries = Array.from(group.querySelectorAll('li'), item => item.textContent.trim());
+                return [issuer, ...entries].join('\n');
+            }).join('\n\n');
+        }
+
         const fileContents = {
             'bio.txt': 'Computer Engineer and entrepreneur building practical software, AI-enabled products, automation workflows, web platforms, and computer engineering systems.\nExperience spans industry, research, teaching, client-facing engineering, and AI evaluation.',
             'resume.pdf': 'PDF document - /assets/files/Akbar_Resume.pdf\nSize: 122 KB\nRun `resume` to open it',
             'current_roles.txt': 'Active Professional Roles:\n• Enterprise AI Intern (Year-Round) - AHEAD\n• Engineering Success Mentor - University of Illinois Chicago',
             'skills.json': '{\n  "languages": ["Python", "C++", "JavaScript", "C", "Java", "ARM Assembly"],\n  "frameworks": ["PyTorch", "TensorFlow", "FastAPI", "Docker", "AWS"],\n  "domains": ["AI/ML", "Embedded Systems", "Web Development", "Computer Vision"],\n  "tools": ["Linux", "Git", "MATLAB", "Altium Designer", "Node.js"]\n}',
-            'certifications.txt': 'Anthropic: Claude Certified Architect – Foundations\nAnthropic: Claude Certified Developer – Foundations\nGoogle / UIC: AI Professional Certificate\nGoogle: Deploy Multi-Agent Architectures\nAWS: Agentic AI Demonstrated',
             'gpa.txt': 'Academic Performance:\nCurrent GPA: 3.54/4.0\nExpected BS: May 2027\nDean\'s List: Fall 2023, Spring 2024',
             'README.md': '# CodeLingo\nAI-powered code explanation tool for students learning to read and reason through code.\n\n## Features\n- Level-based explanations\n- Streaming output\n- Quiz mode\n- Misconception review\n\n## Tech Stack\nPython, Streamlit, Groq API, Llama 3.3',
             'app.py': '# CodeLingo Streamlit app entry point\n# Handles code input, explanation level selection, streaming responses, and quiz mode.',
             'prompting.md': '# Prompting Strategy\nStructured explanations with beginner, student, and teacher modes plus misconception-focused review.',
-            'overview.md': '# Governed Platform for Support (GPS)\nProvider-agnostic governed AI platform for secure, grounded automation across org support stacks.',
-            'stack.txt': 'Python, FastAPI, PostgreSQL/pgvector, RAG, LLM orchestration',
-            'architecture.txt': 'Modular agent runtime, vector retrieval, durable case/run state, typed decision contracts, human-approval gates, deterministic tool authorization, reconstructable audit trails'
+            'overview.md': '# SAGE — Secure Agentic Governed Execution\nSAGE supersedes the Governed Platform for Support (GPS).',
+            'stack.txt': 'Model Context Protocol (MCP), interchangeable execution harnesses, and persistent memory',
+            'architecture.txt': 'Provider-agnostic agent orchestration with persistent context, deterministic authorization, policy enforcement, and human approval'
         };
         
         return fileContents[file] || `cat: ${file}: No such file or directory`;
@@ -1143,7 +1150,7 @@ Example: find "machine learning"</span>`;
             'about': 'Personal background professional journey computer engineering UIC artificial intelligence machine learning',
             'experience': 'professional work history AHEAD LinkedIn ArkBoosted UIC Varsity Tutors AI evaluation teaching client engineering automation',
             'education': 'academic background achievements University Illinois Chicago electrical computer engineering joint degree',
-            'projects': 'portfolio technical projects RAG support agent property platform CodeLingo quantitative ML hls4ml DSA embedded systems ARM',
+            'projects': 'portfolio technical projects SAGE MCP governed agent orchestration property platform CodeLingo quantitative ML hls4ml DSA embedded systems ARM',
             'skills': 'technical expertise Python C++ JavaScript PyTorch TensorFlow machine learning artificial intelligence',
             'contact': 'get in touch connect email LinkedIn GitHub akbaraman797 gmail com'
         };
@@ -1351,7 +1358,7 @@ const aiResponses = [
     { keywords: ['experience', 'work', 'job', 'career'], response: 'Akbar currently works across enterprise AI enablement, AI safety evaluation, client-facing software engineering, engineering mentorship, and private tutoring, with experience at AHEAD, LinkedIn, ArkBoosted, UIC, and other technical organizations.' },
     { keywords: ['skills', 'technical', 'programming', 'languages'], response: 'Technical expertise includes: Python, C++, C, JavaScript, Java, ARM Assembly, MATLAB, AI/ML frameworks (PyTorch, TensorFlow), Linux, FastAPI, Docker, AWS, circuit design, and signal processing.' },
     { keywords: ['education', 'degree', 'university', 'school'], response: 'Akbar is pursuing Computer Engineering at the University of Illinois Chicago, with coursework spanning computer and networked systems, digital systems and VLSI, data science, mathematics, and embedded systems.' },
-    { keywords: ['projects', 'portfolio', 'code', 'github'], response: 'Key projects include a RAG support agent, full-stack MLS property platform, CodeLingo, quantitative ML research work, hls4ml FPGA projects, DSA implementations, embedded systems, and independent tools. Check his GitHub: ak23bar' },
+    { keywords: ['projects', 'portfolio', 'code', 'github'], response: 'Key projects include SAGE for governed agent orchestration, full-stack MLS property platform, CodeLingo, quantitative ML research work, hls4ml FPGA projects, DSA implementations, embedded systems, and independent tools. Check his GitHub: ak23bar' },
     { keywords: ['contact', 'email', 'reach', 'hire'], response: 'Contact Akbar at akbaraman797@gmail.com for opportunities, collaborations, or his resume. Also available on LinkedIn (akbar-aman-94b1b6263) and GitHub (ak23bar).' },
     { keywords: ['ai', 'machine learning', 'ml', 'deep learning'], response: 'Akbar has AI/ML experience across enterprise AI enablement, red-team evaluation, RAG systems, LLM APIs, recommendation interfaces, quantitative ML research, and computer vision workflows.' },
     { keywords: ['teaching', 'mentor', 'instructor'], response: 'Akbar is actively involved in technical education through engineering mentorship, private tutoring, coding instruction, curriculum design, and student project guidance.' },
