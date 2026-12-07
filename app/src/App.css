@@ -4,6 +4,19 @@
   overflow-x: clip;
 }
 
+/* Keep the mobile bit clear of thumbs / Safari chrome */
+html[data-buddy-mode='mobile'] .sb-buddy,
+html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
+  pointer-events: none !important;
+}
+
+@media (max-width: 749px) {
+  html[data-buddy-mode='mobile'] {
+    /* Room so the crawl stays inside the readable column */
+    scroll-padding-bottom: 2rem;
+  }
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-ligatures: none;
