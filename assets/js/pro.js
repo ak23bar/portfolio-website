@@ -320,34 +320,30 @@
     });
 })();
 
-/* ---- expandable system cards ---- */
+/* ---- expandable case cards ---- */
 (function () {
     'use strict';
 
     var cards = document.querySelectorAll('[data-expandable]');
     for (var i = 0; i < cards.length; i++) {
         (function (card) {
-            var toggle = card.querySelector('.system-toggle');
-            var panel = card.querySelector('.system-panel');
+            var toggle = card.querySelector('.case-toggle, .system-toggle');
+            var panel = card.querySelector('.case-panel, .system-panel');
             if (!toggle || !panel) return;
 
-            toggle.addEventListener('click', function () {
-                var open = toggle.getAttribute('aria-expanded') === 'true';
-                var next = !open;
+            function setOpen(next) {
                 toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
-                if (next) {
-                    panel.hidden = false;
-                    card.classList.add('is-open');
-                    toggle.textContent = toggle.textContent.indexOf('system') !== -1
-                        ? 'Hide system map'
-                        : 'Hide evidence';
-                } else {
-                    panel.hidden = true;
-                    card.classList.remove('is-open');
-                    toggle.textContent = toggle.textContent.indexOf('system') !== -1
-                        ? 'Show system map'
-                        : 'Show evidence';
+                panel.hidden = !next;
+                card.classList.toggle('is-open', next);
+                var openLabel = toggle.getAttribute('data-label-open');
+                var closedLabel = toggle.getAttribute('data-label-closed');
+                if (openLabel && closedLabel) {
+                    toggle.textContent = next ? openLabel : closedLabel;
                 }
+            }
+
+            toggle.addEventListener('click', function () {
+                setOpen(toggle.getAttribute('aria-expanded') !== 'true');
             });
         })(cards[i]);
     }

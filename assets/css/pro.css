@@ -2,40 +2,36 @@
    Deliberately shares nothing with the Matrix stylesheets. */
 
 :root {
-    --bg:          #0a0a0a;
-    --surface:     #111111;
+    --bg:          #080808;
+    --surface:     #101010;
+    --surface-2:   #141414;
     --hairline:    #1f1f1f;
-    --hairline-lit:#2e2e2e;
-    --text:        #e8e8e8;
+    --hairline-lit:#333333;
+    --text:        #ececec;
     --text-muted:  #8a8a8a;
     --accent:      #7ee787;
+    --accent-dim:  rgba(126, 231, 135, 0.12);
 
+    --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
     --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --dur: 150ms;
-    --measure: 68ch;
-    /* 880, not the spec's 720: the two-column hero needs the width, and a
-       single container value keeps the header aligned with the hero. Prose
-       is still bounded by --measure, not by the column. */
-    /* Wider than the original 880 so the headshot + topology column can sit
-       beside copy without crushing the measure. Prose stays on --measure. */
-    --col: 960px;
+    --dur: 180ms;
+    --measure: 62ch;
+    --col: 1080px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* diagram-only tones, deliberately below body-text contrast */
     --wire:      #262626;
     --node-idle: #4d4d4d;
-    /* One full traversal of the hero diagram, down the stack and back up.
-       Every stop in the topo keyframes is a percentage, so the schedule is
-       duration-independent: changing this one value rescales travel, dwell,
-       and both end pauses together and cannot break the one-active-layer
-       invariant. Tune the pace here, never in the keyframes. */
     --topo-cycle: 30s;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
@@ -47,18 +43,23 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Single measure. Whitespace is the primary structural device. */
 .wrap {
     width: 100%;
     max-width: var(--col);
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(1.25rem, 1rem + 1.5vw, 2rem);
 }
 
-h1, h2, h3 { line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.015em; }
-h1 { font-size: clamp(2rem, 1.6rem + 2vw, 2.75rem); }
+h1, h2, h3 {
+    line-height: 1.15;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+h1, h3 { font-family: var(--font-display); }
+h1 { font-size: clamp(2.6rem, 1.8rem + 3.2vw, 4.25rem); font-weight: 700; }
 h2 { font-size: 0.8125rem; }
-h3 { font-size: 1.0625rem; }
+h3 { font-size: 1.25rem; }
 
 p { margin: 0 0 1rem; max-width: var(--measure); }
 p:last-child { margin-bottom: 0; }
@@ -69,34 +70,44 @@ a {
     text-decoration-color: var(--text-muted);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    transition: color var(--dur) ease;
+    transition: color var(--dur) ease, text-decoration-color var(--dur) ease;
 }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-/* Focus rings use --accent (12.89:1), never --hairline (1.20:1, below the
-   WCAG 1.4.11 3:1 threshold for non-text contrast). Never suppressed. */
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 2px;
 }
 
-/* Mono is an accent, not the body voice: labels, metadata, tech lines,
-   the wordmark, and the palette. */
 .mono { font-family: var(--font-mono); font-variant-ligatures: none; }
 
 .section-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: lowercase;
     color: var(--text-muted);
-    margin: 0 0 1.5rem;
+    margin: 0;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--hairline);
 }
 
-section { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+.section-head {
+    display: grid;
+    gap: 0.85rem;
+    margin-bottom: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    max-width: 42rem;
+}
+.section-head .section-label { margin-bottom: 0; }
+.section-lede {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 40rem;
+}
+
+section { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
 
 .skip-link {
     position: absolute; left: -9999px;
@@ -105,17 +116,45 @@ section { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
 }
 .skip-link:focus { left: 1rem; top: 1rem; }
 
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    margin: -1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
     }
 }
 
+/* ---- ambient field ---- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(48rem 32rem at 12% -8%, rgba(126, 231, 135, 0.055), transparent 70%),
+        radial-gradient(40rem 28rem at 92% 8%, rgba(126, 231, 135, 0.03), transparent 65%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px;
+}
+
 /* ---- header ---- */
-.site-header { border-bottom: 1px solid var(--hairline); }
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(8, 8, 8, 0.82);
+    backdrop-filter: blur(12px);
+}
 .header-inner {
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 1rem; row-gap: 0.5rem; min-height: 64px;
@@ -128,141 +167,7 @@ section { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
     min-height: 44px; display: inline-flex; align-items: center;
 }
 .site-nav a:hover { color: var(--accent); }
-.matrix-entry { font-size: 1rem; }
 
-/* ---- footer ---- */
-.site-footer {
-    border-top: 1px solid var(--hairline);
-    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
-}
-.footer-links {
-    list-style: none; margin: 1.5rem 0 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
-    font-family: var(--font-mono); font-size: 0.875rem;
-}
-.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
-.alt-interface {
-    margin-top: 2.5rem; font-size: 0.8125rem; color: var(--text-muted);
-}
-.alt-interface a { color: var(--text-muted); }
-
-/* ---- hero ---- */
-.hero { padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem) clamp(3rem, 2rem + 4vw, 5rem); }
-.positioning {
-    margin: 0.75rem 0 2rem; font-size: 1rem;
-    color: var(--text); letter-spacing: 0.02em;
-}
-.hero-thesis { color: var(--text); font-size: 1.0625rem; }
-.hero-role {
-    margin-top: 2rem; font-size: 0.8125rem; color: var(--text-muted);
-}
-.hero-actions {
-    list-style: none; margin: 2rem 0 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
-    font-family: var(--font-mono); font-size: 0.875rem;
-}
-.hero-actions a { min-height: 44px; display: inline-flex; align-items: center; }
-
-/* ---- selected systems ----
-   Single column, not a grid: each card states a thesis, and a thesis needs a
-   full measure of text. A grid forces identical dimensions, which makes every
-   card read as equally weighted. */
-.system {
-    border: 1px solid var(--hairline);
-    border-radius: 4px;
-    padding: 1.75rem;
-    margin-bottom: 1.25rem;
-    background: var(--surface);
-    transition: border-color var(--dur) ease, transform var(--dur) ease, box-shadow var(--dur) ease;
-}
-.system:hover { border-color: var(--hairline-lit); }
-.system--interactive:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-}
-.system--interactive.is-open {
-    border-color: var(--hairline-lit);
-}
-.system--lead { padding: 2.25rem; }
-.system h3 { margin-bottom: 0.75rem; }
-.system-thesis { color: var(--text); }
-.system-notes {
-    margin: 1.25rem 0 0; padding-left: 1.1rem;
-    max-width: var(--measure); color: var(--text-muted);
-    font-size: 0.9375rem;
-}
-.system-notes li { margin-bottom: 0.5rem; }
-.system-notes li::marker { color: var(--accent); }
-.system-tech {
-    margin-top: 1.25rem; font-size: 0.8125rem; color: var(--text-muted);
-}
-.system-evidence { margin-top: 0.5rem; font-size: 0.8125rem; }
-.see-all { margin-top: 2rem; font-size: 0.875rem; }
-
-.sr-only {
-    position: absolute; width: 1px; height: 1px;
-    margin: -1px; padding: 0; overflow: hidden;
-    clip-path: inset(50%); white-space: nowrap; border: 0;
-}
-
-/* Empty until their tasks land. Without this they contribute ~320px of dead
-   space between the last card and the footer. */
-section:empty { padding-block: 0; }
-
-/* ---- background depth ----
-   A technical field, not content: grid lines at 2.2% white and one very low
-   radial. Fixed and non-interactive, so it never enters layout or hit-testing. */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-        radial-gradient(60rem 40rem at 78% -10%, rgba(126, 231, 135, 0.035), transparent 70%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-    background-size: 100% 100%, 72px 72px, 72px 72px;
-}
-
-/* ---- motion system ----
-   One entrance shape, one duration, one easing. The hero entrance is pure CSS
-   with `both` fill, so there is no state where content stays invisible. */
-@keyframes enter {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: none; }
-}
-
-.hero-copy > *,
-.hero-visual {
-    animation: enter 420ms ease both;
-}
-.hero-copy > :nth-child(1) { animation-delay: 40ms; }
-.hero-copy > :nth-child(2) { animation-delay: 100ms; }
-.hero-copy > :nth-child(3) { animation-delay: 160ms; }
-.hero-copy > :nth-child(4) { animation-delay: 220ms; }
-.hero-copy > :nth-child(5) { animation-delay: 280ms; }
-.hero-copy > :nth-child(6) { animation-delay: 340ms; }
-/* The diagram resolves after the copy has landed. */
-.hero-visual { animation-delay: 420ms; animation-duration: 560ms; }
-
-/* Scroll reveal. Gated on .pro-js so the page is complete without JavaScript,
-   and revealed once — never re-hidden on scroll-back. */
-.pro-js .reveal {
-    opacity: 0;
-    transform: translateY(10px);
-}
-.pro-js .reveal.is-in {
-    opacity: 1;
-    transform: none;
-    transition: opacity 420ms ease, transform 420ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .pro-js .reveal { opacity: 1; transform: none; }
-}
-
-/* ---- header: matrix discovery ---- */
 .matrix-slot { position: relative; display: inline-flex; align-items: center; }
 .matrix-entry {
     color: var(--text-muted);
@@ -273,14 +178,11 @@ body::before {
 .matrix-entry:hover .caret,
 .matrix-entry:focus-visible .caret { animation: caret 1.1s steps(1) infinite; }
 
-/* Bound to hover/focus rather than running forever: an indefinite blink is the
-   same WCAG 2.2.2 problem as an indefinite rotation. */
 @keyframes caret {
     0%, 55%   { opacity: 1; }
     56%, 100% { opacity: 0.3; }
 }
 
-/* Absolutely positioned, so appearing and disappearing costs zero layout. */
 .matrix-cue {
     position: absolute;
     top: calc(100% - 8px);
@@ -300,36 +202,81 @@ body::before {
 }
 .matrix-cue.is-shown { opacity: 1; transform: none; }
 
+/* ---- buttons ---- */
+.btn,
+.btn-primary,
+.btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    transition: background-color var(--dur) ease, border-color var(--dur) ease, color var(--dur) ease, transform var(--dur) var(--ease-out);
+}
+.btn {
+    border: 1px solid var(--hairline-lit);
+    color: var(--text);
+    background: transparent;
+}
+.btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+}
+.btn-primary {
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #041006;
+    font-weight: 500;
+}
+.btn-primary:hover {
+    background: #9af0a1;
+    color: #041006;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+.btn-quiet {
+    padding-inline: 0.35rem;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+.btn-quiet:hover { color: var(--accent); }
+
 /* ---- hero ---- */
-.hero-grid {
+.hero {
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    border-bottom: 1px solid var(--hairline);
+}
+.hero-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
-    gap: 3rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.35fr) minmax(180px, 240px);
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+    align-items: end;
 }
-.hero-copy { min-width: 0; }
-
-.hero-portrait {
-    /* Keep the portrait secondary to the work; small and quiet. */
-    margin: 0 0 1.25rem;
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--surface);
-    aspect-ratio: 1 / 1;
-    max-width: 160px;
+.hero-eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
 }
-.hero-portrait img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.hero-brand {
+    margin: 0;
+    max-width: none;
 }
-
+.positioning {
+    margin: 1rem 0 1.35rem;
+    font-size: 1rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+}
 .ident-anchor { color: var(--text); }
 .ident-sep { color: var(--hairline-lit); margin: 0 0.4em; }
-
-/* The sizer reserves the widest label so swapping causes no reflow. */
 .ident-rotator { position: relative; display: inline-block; vertical-align: bottom; }
 .ident-sizer { visibility: hidden; }
 .ident-item {
@@ -340,30 +287,55 @@ body::before {
 }
 .ident-item.is-active { opacity: 1; }
 
-.hero-support { color: var(--text-muted); font-size: 0.9375rem; margin-top: 1rem; }
+.hero-thesis {
+    color: var(--text);
+    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+    line-height: 1.45;
+    max-width: 28ch;
+    margin-bottom: 0;
+}
+.hero-actions {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.85rem;
+    align-items: center;
+}
 
-/* ---- hero visual: abstraction-layer topology ---- */
-.hero-visual { min-width: 0; }
+.hero-aside {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+}
+.hero-portrait {
+    margin: 0;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    aspect-ratio: 1 / 1;
+    width: 112px;
+}
+.hero-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-stack-sig { width: 100%; max-width: 220px; }
 .topology { display: block; width: 100%; height: auto; overflow: visible; }
+.topology--compact { opacity: 0.92; }
 
 .topo-wire line { stroke: var(--wire); stroke-width: 1; }
 .topo-bound line {
     stroke: var(--wire); stroke-width: 1; stroke-dasharray: 2 5;
 }
-/* At 7px against --wire these read as compression artifacts rather than
-   labels. 8px against --node-idle stays quiet but resolves as text. */
 .topo-bound-label {
     fill: var(--node-idle); font-family: var(--font-mono); font-size: 8px;
     text-anchor: end; letter-spacing: 0.04em;
 }
-
-/* Each layer is one group (circle + label) so one animated property pair
-   drives both: `stroke` inherits down to the child circle, `fill` inherits
-   down to the child text. That lets a single @keyframes rule per layer light
-   up the ring and brighten its label together, and guarantees they can never
-   fall out of sync the way two independently-animated elements could. The
-   circle and the label must NOT set their own `stroke`/`fill` respectively,
-   or the explicit value on the child would beat the inherited animated one. */
 .topo-layer { stroke: var(--node-idle); fill: var(--text-muted); }
 .topo-label {
     font-family: var(--font-mono); font-size: 10px;
@@ -372,45 +344,6 @@ body::before {
 .topo-node { fill: var(--bg); stroke-width: 1.5; }
 .topo-packet { fill: var(--accent); }
 
-/*
-   Traversal schedule: down through six layers, dwell at the bottom, back up
-   through six layers, dwell at the top, repeat. The percentages below are the
-   schedule; they are independent of the cycle length, which lives in
-   --topo-cycle. The seconds column is the 18.4s reference the ratios were
-   derived from (percent = seconds / 18.4 * 100) and is kept only so the
-   proportions stay legible; multiply by --topo-cycle / 18.4s for real times.
-   At the current 30s cycle that is 1.47s of travel between layers, 0.98s of
-   dwell on each, and 2.28s of extra pause at each end. Re-derive from this
-   table rather than from the percentages if the proportions ever change.
-
-   ref (s)  | % of cycle | state
-   0.0      | 0          | at layer 1 (top pause begins)
-   2.0      | 10.87      | leave layer 1
-   2.9      | 15.76      | arrive layer 2
-   3.5      | 19.02      | leave layer 2
-   4.4      | 23.91      | arrive layer 3
-   5.0      | 27.17      | leave layer 3
-   5.9      | 32.07      | arrive layer 4
-   6.5      | 35.33      | leave layer 4
-   7.4      | 40.22      | arrive layer 5
-   8.0      | 43.48      | leave layer 5
-   8.9      | 48.37      | arrive layer 6
-   10.9     | 59.24      | leave layer 6 (bottom pause ends)
-   11.8     | 64.13      | arrive layer 5
-   12.4     | 67.39      | leave layer 5
-   13.3     | 72.28      | arrive layer 4
-   13.9     | 75.54      | leave layer 4
-   14.8     | 80.43      | arrive layer 3
-   15.4     | 83.70      | leave layer 3
-   16.3     | 88.59      | arrive layer 2
-   16.9     | 91.85      | leave layer 2
-   17.8     | 96.74      | arrive layer 1
-   18.4     | 100        | cycle end (top pause continues into next cycle)
-
-   The packet's transform holds its offset across each dwell (paired
-   percentage stops, equal value) and interpolates linearly across each
-   travel segment. Offsets are the node spacing (60px) times layers crossed.
-*/
 @keyframes topo-packet-travel {
     0%, 10.87%   { transform: translateY(0); }
     15.76%, 19.02%  { transform: translateY(60px); }
@@ -426,20 +359,6 @@ body::before {
 }
 .topo-packet { animation: topo-packet-travel var(--topo-cycle) linear infinite; }
 
-/* One @keyframes per layer: each holds the idle colours except during its own
-   dwell windows (from the table above), when it switches to the accent pair.
-   Each edge is written as two offsets 0.03% apart (about 9ms of a 30s
-   cycle) rather than as one repeated offset. Two keyframes at the exact same
-   percentage do NOT produce a zero-duration jump: the engine keeps both, and
-   because they carry different values it interpolates across the ENTIRE gap
-   to the next differing offset, not just up to the duplicate. On this table
-   that gap can span most of the cycle, which smears one layer's colour into
-   the next dwell window instead of cutting it off, briefly making several
-   layers read as active at once. Separating the edge into two distinct,
-   nearly-adjacent offsets keeps the fast snap while giving the interpolator
-   an unambiguous, vanishingly short segment to run it over. 0.03% is far
-   inside the 4.89% minimum gap between any two layers' windows, so no two
-   layers can straddle it at once. */
 @keyframes topo-l1 {
     0%, 10.87%      { stroke: var(--accent); fill: var(--text); }
     10.90%, 96.71%  { stroke: var(--node-idle); fill: var(--text-muted); }
@@ -487,34 +406,186 @@ body::before {
 .topo-l6 { animation: topo-l6 var(--topo-cycle) linear infinite; }
 
 .hero-visual-caption {
-    color: var(--text-muted); font-size: 0.6875rem; margin-top: 0.75rem;
+    color: var(--text-muted); font-size: 0.6875rem; margin-top: 0.55rem;
 }
 
-/* Frozen, the diagram must still read as a diagram: park the signal on the top
-   layer and hold that layer active rather than leaving an empty end state. */
 @media (prefers-reduced-motion: reduce) {
     .topo-packet { animation: none; transform: translateY(0); }
     .topo-layer { animation: none; }
     .topo-l1 { stroke: var(--accent); fill: var(--text); }
 }
 
-/* ---- selected systems: engineered system record ---- */
-.system-index {
+/* ---- motion: hero enter ---- */
+@keyframes enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+.hero-copy > *,
+.hero-aside {
+    animation: enter 520ms var(--ease-out) both;
+}
+.hero-copy > :nth-child(1) { animation-delay: 40ms; }
+.hero-copy > :nth-child(2) { animation-delay: 100ms; }
+.hero-copy > :nth-child(3) { animation-delay: 160ms; }
+.hero-copy > :nth-child(4) { animation-delay: 220ms; }
+.hero-copy > :nth-child(5) { animation-delay: 280ms; }
+.hero-aside { animation-delay: 360ms; }
+
+.pro-js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+}
+.pro-js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+    .pro-js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---- selected work / case cards ---- */
+.work { padding-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+
+.case {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 220ms ease, transform 220ms var(--ease-out), box-shadow 220ms ease;
+}
+.case:hover {
+    border-color: var(--hairline-lit);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.case.is-open {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--hairline-lit));
+}
+.case--lead {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+.case--lead .case-body { padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); }
+.case--lead h3 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+
+.case-media {
+    position: relative;
+    min-height: 240px;
+    background:
+        radial-gradient(ellipse at 20% 20%, var(--accent-dim), transparent 55%),
+        var(--surface-2);
+    border-right: 1px solid var(--hairline);
+}
+.case-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+}
+
+.case-body {
+    padding: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.case-index {
     font-size: 0.6875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.85rem;
 }
-.system-desc { color: var(--text-muted); font-size: 0.9375rem; margin-top: 0.75rem; }
+.case h3 { margin-bottom: 0.35rem; }
+.case-title {
+    margin: 0 0 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+.case-thesis {
+    color: var(--text);
+    font-size: 1.02rem;
+    margin-bottom: 0.75rem;
+}
+.case-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+.case-panel {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+}
+.case-panel[hidden] { display: none; }
+.case-evidence {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+.case-tech {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+.case-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+}
+.case-toggle {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline-lit);
+    border-radius: 999px;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    cursor: pointer;
+    transition: color var(--dur) ease, border-color var(--dur) ease, background-color var(--dur) ease;
+}
+.case-toggle:hover,
+.case-toggle[aria-expanded="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+}
+.case-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.8125rem;
+}
+.case-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+.case-links a:hover { color: var(--accent); }
 
 .system-spec {
     display: grid;
     grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: 0.5rem 1.25rem;
-    margin: 1.75rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--hairline);
+    margin: 0;
     font-size: 0.875rem;
 }
 .system-spec dt {
@@ -526,120 +597,196 @@ body::before {
 }
 .system-spec dd { margin: 0; color: var(--text); }
 
-/* The four followers are records, not essays: a narrower label column and a
-   tighter row gap than the lead's read as denser data, keeping GPS the one
-   card with room to breathe. */
-.system-spec--compact {
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 0.35rem 1.25rem;
-}
+.see-all { margin-top: 2rem; font-size: 0.875rem; }
 
-.system-tech { padding-top: 1.5rem; }
-.system-evidence { color: var(--text-muted); }
-
-.system-panel {
-    margin-top: 0.5rem;
-}
-.system-panel[hidden] { display: none; }
-.system-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--hairline);
-}
-.system-toggle {
-    appearance: none;
-    background: transparent;
-    border: 1px solid var(--hairline-lit);
-    border-radius: 999px;
-    color: var(--text);
-    font: inherit;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    min-height: 44px;
-    padding: 0.45rem 0.9rem;
-    cursor: pointer;
-    transition: color var(--dur) ease, border-color var(--dur) ease, background-color var(--dur) ease;
-}
-.system-toggle:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
-.system-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
+/* ---- experience ---- */
+.experience { border-top: 1px solid var(--hairline); }
+.role { padding-block: 1.75rem; }
+.role + .role { border-top: 1px solid var(--hairline); }
+.role-org {
+    margin: 0.4rem 0 0;
     font-size: 0.8125rem;
+    color: var(--text-muted);
 }
-.system-links a {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
+.role--current { padding-bottom: 2.25rem; }
+.role--current h3 { font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.7rem); }
+.role--current .role-org { margin-bottom: 1.15rem; }
+.role-desc { color: var(--text); font-size: 1.02rem; }
+.role-line {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
 }
+.role-education {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.8125rem;
+    color: var(--text);
+    line-height: 1.9;
+}
+.role-education-detail { color: var(--text-muted); }
 
 /* ---- presence ---- */
-.presence-grid {
+.presence { border-top: 1px solid var(--hairline); }
+.presence-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-.presence-card {
+    gap: 0;
     border: 1px solid var(--hairline);
-    border-radius: 4px;
+    border-radius: 12px;
+    overflow: hidden;
     background: var(--surface);
-    padding: 1.25rem 1.35rem;
-    transition: border-color var(--dur) ease, transform var(--dur) ease;
 }
-.presence-card:hover {
-    border-color: var(--hairline-lit);
-    transform: translateY(-2px);
+.presence-item {
+    padding: 1.4rem 1.35rem 1.55rem;
+}
+.presence-item + .presence-item {
+    border-left: 1px solid var(--hairline);
 }
 .presence-kicker {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.7rem;
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
 }
-.presence-card h3 {
+.presence-item h3 {
     margin-bottom: 0.65rem;
-    font-size: 1rem;
+    font-size: 1.05rem;
 }
-.presence-card p {
+.presence-item p {
     margin: 0;
     color: var(--text-muted);
     font-size: 0.9375rem;
 }
 
-/* ---- narrow viewports ----
-   The topology collapses rather than compressing: it moves below the copy and
-   the boundary captions drop out (too tight against the labels at this
-   width), while the spine and all six layers survive. */
-@media (max-width: 819px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 0; }
-    .hero-visual { max-width: 320px; margin-top: 2.5rem; }
-    .hero-portrait { max-width: 120px; }
+/* ---- skills ---- */
+.portfolio-skills { border-top: 1px solid var(--hairline); }
+.portfolio-skills .system-spec {
+    margin-block: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+.portfolio-skills .credential-list {
+    margin: 1.5rem 0 0;
+    padding-inline-start: 1.25rem;
+    color: var(--text-muted);
+}
+.portfolio-skills .credential-list li + li { margin-top: 0.4rem; }
+
+/* ---- footer ---- */
+.site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+}
+.footer-lede {
+    font-size: 1.05rem;
+    max-width: 36rem;
+}
+.footer-links {
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+    font-family: var(--font-mono); font-size: 0.875rem;
+}
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.alt-interface {
+    margin-top: 2.5rem; font-size: 0.8125rem; color: var(--text-muted);
+}
+.alt-interface a { color: var(--text-muted); }
+
+/* ---- command palette ---- */
+.cmdk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 8, 8, 0.72);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10vh 1rem 1rem;
+}
+.cmdk-backdrop[hidden] { display: none; }
+.cmdk-dialog {
+    width: min(480px, calc(100vw - 2rem));
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--hairline-lit);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.cmdk-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    background: transparent;
+    color: var(--text);
+    font-size: 1rem;
+    padding: 0.875rem 1rem;
+}
+.cmdk-input::placeholder { color: var(--text-muted); }
+.cmdk-input:focus-visible { outline: none; }
+.cmdk-list { overflow-y: auto; padding: 0.375rem; }
+.cmdk-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 0.5rem 0.625rem;
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 6px;
+}
+.cmdk-option[aria-selected="true"] { color: var(--accent); background: var(--accent-dim); }
+.cmdk-option-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.cmdk-option[aria-selected="true"] .cmdk-option-hint { color: var(--accent); }
+.cmdk-option--accent .cmdk-option-label { color: var(--accent); }
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+    .hero-stage { grid-template-columns: 1fr; align-items: start; }
+    .hero-aside {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: end;
+        gap: 1.25rem;
+        max-width: 420px;
+    }
+    .hero-portrait { width: 96px; }
     .topo-bound-label { display: none; }
-    .presence-grid { grid-template-columns: 1fr; }
+
+    .case,
+    .case--lead {
+        grid-template-columns: 1fr;
+    }
+    .case-media { border-right: 0; border-bottom: 1px solid var(--hairline); min-height: 200px; }
+    .case-art { min-height: 200px; }
+
+    .presence-strip { grid-template-columns: 1fr; }
+    .presence-item + .presence-item {
+        border-left: 0;
+        border-top: 1px solid var(--hairline);
+    }
 }
 
-@media (max-width: 980px) and (min-width: 820px) {
-    .presence-grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 559px) {
+    .positioning {
+        display: flex; flex-direction: column;
+        align-items: flex-start; gap: 0.1rem;
+    }
+    .ident-sep { display: none; }
+    .hero-aside { grid-template-columns: 1fr; }
+    .system-spec { grid-template-columns: 1fr; gap: 0.15rem; }
+    .system-spec dt { padding-top: 0.65rem; }
+    .system-spec dt:first-of-type { padding-top: 0; }
 }
 
-/* The labelled matrix entry is ~56px wider than the bare glyph it replaced,
-   which overflowed a 320px viewport by 15px. Beside the wordmark the nav has
-   only ~172px, so it wrapped internally and stranded the matrix control on a
-   left-aligned second row — which also dragged its cue off-screen. Stacking
-   the header gives the nav the full measure and keeps the matrix entry last,
-   at the right edge, so the cue stays anchored inside the padding. */
 @media (max-width: 420px) {
     .header-inner {
         flex-direction: column;
@@ -653,205 +800,4 @@ body::before {
     }
     .site-nav a { font-size: 0.8125rem; }
     .matrix-entry { font-size: 0.75rem; }
-}
-
-@media (max-width: 559px) {
-    /* Inline, the identity line wraps and orphans the separator at the end of
-       the first line. Stack the two labels instead and drop the separator. */
-    .positioning {
-        display: flex; flex-direction: column;
-        align-items: flex-start; gap: 0.1rem;
-    }
-    .ident-sep { display: none; }
-
-    .system-spec { grid-template-columns: 1fr; gap: 0.15rem; }
-    .system-spec dt { padding-top: 0.65rem; }
-    .system-spec dt:first-of-type { padding-top: 0; }
-    .system--lead { padding: 1.5rem; }
-}
-
-/* ---- selected systems: outbound links ----
-   Only two of the five records have a link: a verifiable, still-reachable
-   public repository. The other three carry none, on purpose, rather than
-   pointing at dead DNS or a private source. */
-.system-links {
-    list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    font-size: 0.8125rem;
-}
-.system-links a {
-    color: var(--text-muted);
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-}
-.system-links a:hover { color: var(--accent); }
-
-/* ---- experience ----
-   Deliberately not five more cards after the five boxed systems above: no
-   border, no background surface, no rail, no dots, no icons. A hairline top
-   rule between rows is the only separator, carried by the adjacent-sibling
-   selector so it also falls between the current role and the first prior
-   role without a dedicated class. The current role reads as the anchor
-   (more block padding, a larger heading, its two sentences in full prose at
-   --text); the four prior roles compress into a dense one-line record, the
-   contrast the section is built around. */
-.role { padding-block: 2rem; }
-.role:first-child { padding-top: 0; }
-.role + .role { border-top: 1px solid var(--hairline); }
-
-.role-dates {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-}
-.role-org {
-    margin: 0.35rem 0 0;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-}
-
-.role--current { padding-bottom: 2.5rem; }
-.role--current .role-dates { margin-bottom: 0.75rem; }
-.role--current h3 { font-size: 1.25rem; }
-.role--current .role-org { margin-bottom: 1.5rem; }
-/* Explicit rather than relied-on: the brief calls out --text for the anchor
-   role's prose specifically, and paragraphs elsewhere in this section (the
-   muted metadata) rely on the same base color being overridden. */
-.role-desc { color: var(--text); font-size: 1rem; }
-.role-desc + .role-desc { margin-top: 0.85rem; }
-
-/* Prior roles put the date beside the title instead of above it (the
-   current role's treatment) so the row reads as one dense line rather than
-   a second small card; that pairing is exactly what has to un-pair at
-   narrow widths below. */
-.role-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-}
-.role-head h3 { min-width: 0; }
-.role-line {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    color: var(--text-muted);
-}
-
-/* Reuse the selected-systems breakpoint. A long title (the LinkedIn red
-   team role) plus a long date range is the pair most likely to collide on
-   one flex row at this width; stacking removes the collision outright
-   rather than shrinking type to avoid it. */
-@media (max-width: 559px) {
-    .role-head { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-}
-
-/* The degree line closes the experience section rather than heading a section of
-   its own: it is context for the roles above it, not a claim that stands alone. */
-.role-education {
-    margin-top: 2rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--hairline);
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    line-height: 1.9;
-}
-/* The degree sits at --text; the minor and specialisations stay quieter, so the
-   line reads as one fact with its detail rather than as two competing claims. */
-.role-education { color: var(--text); }
-.role-education-detail { color: var(--text-muted); }
-
-/* ---- command palette ----
-   Cmd-K / Ctrl-K only; there is no trigger chip to style because there is no
-   trigger chip. `hidden` (not opacity) keeps the closed palette out of the
-   tab order and the accessibility tree, so there is no overlay to fade in;
-   the backdrop just dims, and the dialog has no shadow, no blur, and no
-   scale-in, matching the flat, hairline-bordered surfaces used everywhere
-   else here. Anchored toward the top of the viewport, not centered, so it
-   reads as a command line dropping in rather than a modal taking over. */
-.cmdk-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(10, 10, 10, 0.72);
-    display: flex;
-    justify-content: center;
-    /* align-items defaults to stretch, which would pull the dialog to fill
-       this container's full cross-axis height (up to max-height) even when
-       the option list is far shorter. flex-start keeps the dialog exactly
-       as tall as its content. */
-    align-items: flex-start;
-    padding: 10vh 1rem 1rem;
-}
-.cmdk-backdrop[hidden] { display: none; }
-
-.cmdk-dialog {
-    width: min(480px, calc(100vw - 2rem));
-    max-height: 70vh;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--hairline-lit);
-}
-
-.cmdk-input {
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid var(--hairline);
-    background: transparent;
-    color: var(--text);
-    font-size: 1rem;
-    padding: 0.875rem 1rem;
-}
-.cmdk-input::placeholder { color: var(--text-muted); }
-/* The dialog's own hairline border already frames the control; an inset
-   ring on the input as well would double that edge. */
-.cmdk-input:focus-visible { outline: none; }
-
-.cmdk-list {
-    overflow-y: auto;
-    padding: 0.375rem;
-}
-
-.cmdk-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 44px;
-    padding: 0.5rem 0.625rem;
-    color: var(--text);
-    cursor: pointer;
-}
-.cmdk-option[aria-selected="true"] { color: var(--accent); }
-.cmdk-option-hint {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-}
-.cmdk-option[aria-selected="true"] .cmdk-option-hint { color: var(--accent); }
-
-/* The payoff entry carries the accent as a static color, not as motion: no
-   blink, no pulse. Selection (above) already overrides this when it is the
-   active row, so the two rules never fight. */
-.cmdk-option--accent .cmdk-option-label { color: var(--accent); }
-
-/* Skills and credentials use the existing project detail grid. */
-.portfolio-skills {
-    border-top: 1px solid var(--hairline);
-}
-
-.portfolio-skills .system-spec {
-    margin-block: 0;
-}
-
-.portfolio-skills .credential-list {
-    margin: 1.5rem 0 0;
-    padding-inline-start: 1.25rem;
-    color: var(--text-muted);
-}
-
-.portfolio-skills .credential-list li + li {
-    margin-top: 0.4rem;
 }
