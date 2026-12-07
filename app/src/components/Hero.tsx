@@ -166,34 +166,24 @@ export function Hero() {
               ))}
             </ol>
           </aside>
-          <div className="hero-connect">
+          <nav className="hero-connect" aria-label={profile.askLabel}>
             <p className="hero-connect-label">{profile.askLabel}</p>
-            <ul className="hero-actions">
-              <li>
-                <a className="btn btn-primary" href="#now">
-                  What I&rsquo;m doing now
-                </a>
-              </li>
-              <li>
-                <a className="btn" href={profile.links.resume} target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-              </li>
-              <li>
-                <a className="btn-quiet" href="#contact">
-                  Contact
-                </a>
-              </li>
-            </ul>
-            <p className="hero-ask">
-              {profile.askAbout.map((item, i) => (
-                <span key={item.href} className="hero-ask-item">
+            <p className="hero-connect-links">
+              {profile.connectLinks.map((item, i) => (
+                <span key={`${item.href}-${item.label}`}>
                   {i > 0 ? <span className="hero-ask-sep" aria-hidden="true"> · </span> : null}
-                  <a href={item.href}>{item.label}</a>
+                  <a
+                    href={item.href}
+                    {...(item.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                  >
+                    {item.label}
+                  </a>
                 </span>
               ))}
             </p>
-          </div>
+          </nav>
         </header>
 
         <figure className="hero-3d">

@@ -18,10 +18,13 @@ export const profile = {
     'Never stop asking questions, learning, or sharing what you know.',
   ],
   askLabel: 'Get to know me',
-  askAbout: [
-    { label: 'My work', href: '#work' },
-    { label: 'Milestones', href: '#recognition' },
-    { label: 'Community & Impact', href: '#impact' },
+  connectLinks: [
+    { label: "What I'm doing now", href: '#now', external: false },
+    { label: 'Resume', href: '/Akbar_Resume.pdf', external: true },
+    { label: 'Contact', href: '#contact', external: false },
+    { label: 'My work', href: '#work', external: false },
+    { label: 'Milestones', href: '#recognition', external: false },
+    { label: 'Community & Impact', href: '#impact', external: false },
   ],
   email: 'akbaraman797@gmail.com',
   links: {
