@@ -104,11 +104,12 @@
     var ENTRIES = [
         { label: 'Projects & research', hint: 'section', href: '#projects' },
         { label: 'Experience', hint: 'section', href: '#experience' },
+        { label: 'Skills & credentials', hint: 'section', href: '#skills' },
         { label: 'Contact', hint: 'section', href: '#contact' },
         { label: 'Open resume', hint: 'file', href: '/assets/files/Akbar_Resume.pdf' },
         { label: 'Copy email address', hint: 'copy', copy: 'akbaraman797@gmail.com' },
         { label: 'GitHub', hint: 'external', href: 'https://github.com/ak23bar' },
-        { label: 'LinkedIn', hint: 'external', href: 'https://linkedin.com/in/akbar-aman-94b1b6263' },
+        { label: 'LinkedIn', hint: 'external', href: 'https://www.linkedin.com/in/akbar-aman' },
         { label: 'Enter the matrix', hint: 'interface', href: '/matrix/', accent: true }
     ];
 

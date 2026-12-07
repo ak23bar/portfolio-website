@@ -45,7 +45,7 @@
   "url": "https://akaman.dev/",
   "sameAs": [
     "https://github.com/ak23bar",
-    "https://linkedin.com/in/akbar-aman-94b1b6263"
+    "https://www.linkedin.com/in/akbar-aman"
   ]
 }
 </script>
@@ -92,9 +92,10 @@
           focus on reliability, performance, and systems that hold up in practice.</p>
         <p class="hero-role mono">Enterprise AI &middot; AHEAD</p>
         <ul class="hero-actions">
+          <li><a href="#projects">Selected work</a></li>
           <li><a href="/assets/files/Akbar_Resume.pdf">Resume</a></li>
           <li><a href="https://github.com/ak23bar">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/akbar-aman-94b1b6263">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/akbar-aman">LinkedIn</a></li>
           <li><a href="mailto:akbaraman797@gmail.com">Email</a></li>
         </ul>
       </div>
@@ -146,141 +147,113 @@
 
   <section id="projects" class="systems">
     <div class="wrap">
-      <h2 class="section-label reveal">projects &amp; research</h2>
+      <h2 class="section-label reveal">selected work &amp; research</h2>
 
       <article class="system system--lead reveal">
         <p class="system-index mono">01 / governed ai</p>
         <h3>SAGE &ndash; Secure Agentic Governed Execution</h3>
-        <p class="system-thesis">Research-driven architecture for governable
-          AI-executed work and reusable AI artifacts.</p>
-        <p class="system-desc">Independently authoring a system that identifies and
-          enforces common governance invariants across agentic workflows, keeping
-          persistent context, authorization, and human oversight explicit.</p>
+        <p class="system-thesis">How can an agent carry work across sessions while keeping its
+          permissions and approvals explicit?</p>
+        <p class="system-desc">I’m designing a provider-agnostic orchestration layer that preserves
+          context across runs, connects tools through Model Context Protocol (MCP), and supports
+          interchangeable execution harnesses. Policy checks determine what the agent can do,
+          and consequential actions can require human approval.</p>
         <dl class="system-spec">
           <dt>scope</dt>         <dd>AI-executed work and reusable AI artifacts</dd>
           <dt>context</dt>       <dd>Persistent state across governed workflows</dd>
           <dt>authorization</dt> <dd>Explicit permission and execution boundaries</dd>
           <dt>oversight</dt>     <dd>Human-in-the-loop controls</dd>
         </dl>
-        <p class="system-tech mono">Python &middot; FastAPI &middot; PostgreSQL &middot; Harness Engineering</p>
-        <p class="system-evidence mono">Independent research &middot; architecture in development</p>
+        <p class="system-tech mono">Agent orchestration &middot; MCP &middot; Policy enforcement</p>
+        <p class="system-evidence mono">Independent research &middot; architecture in development<br>SAGE supersedes the Governed Platform for Support (GPS).</p>
         <ul class="system-links mono">
-          <li><a href="https://github.com/ak23bar/governed-support-platform" target="_blank" rel="noopener noreferrer" aria-label="SAGE Secure Agentic Governed Execution repository on GitHub">github repo</a></li>
+          <li><a href="https://github.com/AKA-Services/SAGE" target="_blank" rel="noopener noreferrer" aria-label="SAGE Secure Agentic Governed Execution repository on GitHub">github repo</a></li>
         </ul>
       </article>
 
       <article class="system reveal">
         <p class="system-index mono">02 / ml research</p>
         <h3>Machine Learning, Chess &amp; Mathematics Research</h3>
-        <p class="system-thesis">Faculty-supervised research applying machine
-          learning and mathematical analysis to chess.</p>
-        <dl class="system-spec system-spec--compact">
-          <dt>evaluation</dt> <dd>Engine-guided analysis with Stockfish</dd>
-          <dt>decisions</dt>  <dd>Algorithmic decision-making</dd>
-          <dt>modeling</dt>   <dd>Iterative training of a custom model</dd>
-          <dt>analysis</dt>   <dd>Machine learning and mathematical methods</dd>
-        </dl>
-        <p class="system-tech mono">Python &middot; Machine Learning &middot; Stockfish</p>
-        <p class="system-evidence mono">UIC MSCS MURL &middot; MATH 496</p>
+        <p class="system-thesis">How do deterministic and stochastic searches compare when
+          evaluated against verified positions?</p>
+        <p class="system-desc">I led faculty-supervised research at UIC, implemented Minimax and
+          Monte Carlo Tree Search in Python, and benchmarked accuracy, runtime, and search
+          complexity. I authored and presented the research poster.</p>
+        <p class="system-tech mono">Python &middot; Minimax &middot; Monte Carlo Tree Search</p>
+        <p class="system-evidence mono">260+ benchmark trials across 20 exhaustively verified positions</p>
+        <ul class="system-links mono">
+          <li><a href="https://github.com/ak23bar/murl-chess">chess research repository</a></li>
+        </ul>
       </article>
 
       <article class="system reveal">
         <p class="system-index mono">03 / fpga acceleration</p>
         <h3>PocketFilter &ndash; FPGA Accelerator for Real-Time DNA Target Detection</h3>
-        <p class="system-thesis">A battery-friendly, GPU-free accelerator for
-          real-time nanopore DNA target detection.</p>
-        <p class="system-desc">Developing the accelerator on the AMD/Xilinx
-          AUP-ZU3 through a faculty-sponsored Senior Design project, using
-          Dynamic Time Warping and hardware/software co-design for portable,
-          field-deployable sequencing.</p>
-        <dl class="system-spec system-spec--compact">
-          <dt>algorithm</dt>   <dd>Dynamic Time Warping for target detection</dd>
-          <dt>validation</dt>  <dd>Python-backed golden-model verification</dd>
-          <dt>hardware</dt>    <dd>AMD/Xilinx AUP-ZU3 FPGA platform</dd>
-          <dt>evaluation</dt>  <dd>Throughput and power benchmarking</dd>
-        </dl>
-        <p class="system-tech mono">FPGA &middot; Vitis HLS &middot; PYNQ &middot; Python &middot; DTW</p>
-        <p class="system-evidence mono">Faculty-sponsored Senior Design project</p>
+        <p class="system-thesis">Can a portable FPGA handle real-time nanopore DNA target detection without a GPU?</p>
+        <p class="system-desc">I lead C++ kernel development, Python reference-model validation,
+          and PYNQ integration for this senior design project. RTL co-simulation matched the reference
+          output on all 278 test cases, and the design met timing at 100 MHz.</p>
+        <p class="system-tech mono">C++ &middot; Python &middot; Vitis HLS &middot; Vivado &middot; PYNQ</p>
+        <p class="system-evidence mono">Faculty-sponsored senior design &middot; In development</p>
+        <ul class="system-links mono">
+          <li><a href="https://github.com/Team-12R/PocketFilter">PocketFilter repository</a></li>
+        </ul>
       </article>
 
-      <p class="see-all mono reveal"><a href="/matrix/#projects">See all work &rarr;</a></p>
+      <p class="see-all mono reveal"><a href="/matrix/#projects">View project archive &rarr;</a></p>
     </div>
   </section>
 
-  <!-- Group order descends the same abstraction stack the hero diagram
-       draws: AI systems at the top, down through software, ML, to hardware
-       at the bottom. -->
   <section id="experience" class="experience">
     <div class="wrap">
-      <h2 class="section-label reveal">experience</h2>
+      <h2 class="section-label reveal">where I’ve applied it</h2>
 
       <article class="role role--current reveal">
-        <h3>Enterprise AI Intern</h3>
-        <p class="role-dates mono">May 2026 &ndash; Present &middot; Chicago, IL (Hybrid)</p>
-        <p class="role-org mono">AHEAD</p>
-        <p class="role-desc">Year-round role on AHEAD's Enterprise GPT team, with
-          technical ownership of an AI skills and agent governance initiative
-          spanning Glean and Claude, including a validated self-service model for
-          creating, reviewing, and reusing skills across licensed users.</p>
-        <p class="role-desc">Authored the foundational architecture narrative for a
-          proprietary agentic platform, cleared by the CTO as the internal source
-          of truth for enablement and stakeholder approval.</p>
+        <h3>Making AI skills reusable at AHEAD</h3>
+        <p class="role-org mono">Enterprise AI Intern &middot; Year-round</p>
+        <p class="role-desc">I built an internal Skills Marketplace after identifying gaps in how
+          teams shared and governed AI skills. GitHub CI validates submissions, runs model
+          evaluations, and routes approvals before skills are distributed to Glean and Claude.</p>
       </article>
 
       <article class="role reveal">
-        <div class="role-head">
-          <h3>AI Trainer, Model Evaluation &amp; Safety</h3>
-          <p class="role-dates mono">Apr 2026 &ndash; Present &middot; Multiple Engagements</p>
-        </div>
-        <p class="role-org mono">LinkedIn</p>
-        <p class="role-line"><strong>Professional Services</strong> &middot; Sep 2026 &ndash; Present, via AKA Services<br>
-          Invited to a specialized domain-expert engagement developing
-          expert-level software-development and information-systems tasks for
-          frontier-model training and evaluation.</p>
-        <p class="role-line"><strong>AI Safety / Red Teaming</strong> &middot; Apr 2026 &ndash; Aug 2026<br>
-          Red-teamed frontier LLMs through adversarial prompting and structured
-          evaluations, uncovering and characterizing failure modes across
-          reasoning, coding, and instruction following.</p>
+        <h3>Evaluating models at LinkedIn</h3>
+        <p class="role-org mono">AI Trainer, Model Evaluation &amp; Safety &middot; Apr–Dec 2026</p>
+        <p class="role-line">I designed software engineering and information systems tasks for model
+          training and evaluation. In a separate safety engagement, I used adversarial prompts and
+          structured evaluations to document failures in reasoning, coding, safety, and instruction following.</p>
       </article>
 
       <article class="role reveal">
-        <div class="role-head">
-          <h3>AI-EDGE REU Fellow</h3>
-          <p class="role-dates mono">Jun 2026 &ndash; Jul 2026 &middot; Mentor-paired REU</p>
-        </div>
-        <p class="role-org mono">NSF AI-EDGE Institute, The Ohio State University</p>
-        <p class="role-line">Advanced study across LLMs, generative models, AI
-          security, and distributed AI, with applied work in Vision Transformers,
-          agent security, and multi-agent systems.</p>
+        <h3>Research and teaching at UIC</h3>
+        <p class="role-line">I led a five-member Vision Mamba prototyping team that improved edge
+          inference accuracy by 30% over baselines. I also served two terms as a computer science TA
+          and four terms as an Engineering Success Mentor and Lecturer.</p>
       </article>
 
-      <article class="role reveal">
-        <div class="role-head">
-          <h3>AI Systems Engineer</h3>
-          <p class="role-dates mono">Oct 2025 &ndash; Mar 2026 &middot; Remote</p>
-        </div>
-        <p class="role-org mono">Talent Strategy Experts</p>
-        <p class="role-line">Architected and shipped the MVP of a multi-tenant
-          SaaS platform for AI inference, owning the full stack, deployment,
-          isolation boundaries, and role-based access control.</p>
-      </article>
+      <p class="role-education mono reveal">B.S. Computer Engineering, University of Illinois Chicago &middot; Expected May 2027<br>
+        <span class="role-education-detail">Minor in Mathematics &middot; Computer and Networked Systems, Data Science and Engineering, and Digital Systems and VLSI</span></p>
 
-      <article class="role reveal">
-        <div class="role-head">
-          <h3>Deep Learning / AI Research Intern</h3>
-          <p class="role-dates mono">Jun 2024 &ndash; Aug 2024 &middot; Chicago, IL</p>
-        </div>
-        <p class="role-org mono">UIC Department of Electrical &amp; Computer Engineering</p>
-        <p class="role-line">Led five interns building a PyTorch
-          image-classification pipeline that reached 30% higher accuracy than
-          baselines, and completed hardware/software co-design training with
-          hls4ml.</p>
-      </article>
+      <p class="see-all mono reveal"><a href="/assets/files/Akbar_Resume.pdf">View full résumé &rarr;</a></p>
+    </div>
+  </section>
 
-      <p class="role-education mono reveal">B.S. Computer Engineering, University of Illinois Chicago &middot; May 2027<br>
-        <span class="role-education-detail">Minor in Mathematics &middot; specializations in Computer and Networked Systems, Data Science and Engineering, and Digital Systems and VLSI (<a href="https://ece.uic.edu/undergraduate/tracks/" target="_blank" rel="noopener noreferrer" aria-label="UIC Electrical and Computer Engineering undergraduate tracks">tracks</a>)</span></p>
-
-      <p class="see-all mono reveal"><a href="/matrix/#experience" aria-label="See the full work history on the Matrix portfolio interface">See full history &rarr;</a></p>
+  <section id="skills" class="portfolio-skills">
+    <div class="wrap">
+      <h2 class="section-label reveal">technical skills &amp; credentials</h2>
+      <dl class="system-spec reveal">
+        <dt>AI systems</dt><dd>Agent orchestration, LLM evaluation, RAG, and governance</dd>
+        <dt>Software</dt><dd>Python, FastAPI, TypeScript, React, and PostgreSQL</dd>
+        <dt>Infrastructure</dt><dd>Linux, Docker, Terraform, GitHub CI, and AWS, Azure, and Google Cloud</dd>
+        <dt>Hardware</dt><dd>C/C++, FPGA, Vitis HLS, Vivado, and Verilog/SystemVerilog</dd>
+      </dl>
+      <ul class="credential-list reveal">
+        <li>Anthropic · Claude Certified Architect – Foundations and Claude Certified Developer – Foundations</li>
+        <li>Google · Google AI Professional Certificate</li>
+        <li>Google · Deploy Multi-Agent Architectures</li>
+        <li>AWS · Agentic AI Demonstrated</li>
+      </ul>
+      <p class="see-all mono reveal"><a href="/matrix/#certifications">View all credentials &rarr;</a></p>
     </div>
   </section>
 
@@ -294,11 +267,11 @@
     <ul class="footer-links">
       <li><a href="mailto:akbaraman797@gmail.com">akbaraman797@gmail.com</a></li>
       <li><a href="https://github.com/ak23bar">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/akbar-aman-94b1b6263">LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/akbar-aman">LinkedIn</a></li>
       <li><a href="/assets/files/Akbar_Resume.pdf">Resume</a></li>
     </ul>
     <p class="alt-interface mono">
-      This site has an <a href="/matrix/">alternate interface</a>.
+      <a href="/matrix/">Matrix easter egg</a>
     </p>
   </div>
 </footer>
