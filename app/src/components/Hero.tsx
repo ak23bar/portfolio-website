@@ -154,6 +154,14 @@ export function Hero() {
           </div>
           <p className="hero-thesis">{profile.thesis}</p>
           <p className="hero-support">{profile.support}</p>
+          <dl className="hero-lanes">
+            {profile.lanes.map((lane) => (
+              <div key={lane.label} className="hero-lane">
+                <dt className="mono">{lane.label}</dt>
+                <dd>{lane.body}</dd>
+              </div>
+            ))}
+          </dl>
           <p className="hero-brandline mono">{profile.brandLine}</p>
           <ul className="hero-actions">
             <li>
