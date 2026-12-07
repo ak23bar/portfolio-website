@@ -3,20 +3,16 @@ export const nowPage = {
   intro: 'What I’m focused on right now.',
   items: [
     {
-      title: 'School and the next chapter',
-      body: 'Finishing Computer Engineering at UIC (expected May 2027) and looking toward aligned full-time roles.',
+      title: 'Finishing school',
+      body: 'Wrapping up Computer Engineering at UIC and preparing for what comes next.',
     },
     {
-      title: 'Enterprise AI and independent systems',
-      body: 'Year-round enterprise AI work at AHEAD, plus independent work on SAGE, SEEM, and AKA Services.',
+      title: 'Building systems',
+      body: 'Enterprise AI work, plus independent projects around reliable agents and infrastructure.',
     },
     {
-      title: 'Community and research',
-      body: 'Incoming Chicago Hub Shaper contributing to the Global Youth Tech Assembly AI research initiative.',
-    },
-    {
-      title: 'Credentials in progress',
-      body: 'Recently completed Anthropic Architect and Developer Foundations. Preparing for the Architect Professional exam.',
+      title: 'Community',
+      body: 'Teaching, mentorship, and contributing through the Global Shapers Chicago Hub.',
     },
   ],
 } as const

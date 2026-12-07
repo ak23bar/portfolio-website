@@ -1,13 +1,16 @@
 import { featuredAccomplishments } from '../content/accomplishments'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function Recognition() {
+  const root = useScrollReveal('.acc-item')
+
   return (
-    <section id="recognition" className="recognition">
+    <section id="recognition" className="recognition" ref={root}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="section-label">recognition</h2>
           <p className="section-lede">
-            A few selected milestones across speaking, credentials, and competitive programs.
+            Selected milestones: public speaking and competitive research programs.
           </p>
         </div>
 

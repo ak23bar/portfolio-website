@@ -1,8 +1,11 @@
 import { selectedWork } from '../content/work'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function SelectedWork() {
+  const root = useScrollReveal('.work-item')
+
   return (
-    <section id="work" className="work">
+    <section id="work" className="work" ref={root}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="section-label">selected work &amp; research</h2>

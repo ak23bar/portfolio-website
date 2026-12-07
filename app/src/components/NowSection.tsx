@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { nowPage } from '../content/now'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function NowSection() {
-  const preview = nowPage.items.slice(0, 4)
+  const root = useScrollReveal('.now-card')
 
   return (
-    <section id="now" className="now-section">
+    <section id="now" className="now-section" ref={root}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="section-label">now</h2>
@@ -13,7 +14,7 @@ export function NowSection() {
         </div>
 
         <ul className="now-grid">
-          {preview.map((item) => (
+          {nowPage.items.map((item) => (
             <li key={item.title} className="now-card">
               <h3>{item.title}</h3>
               <p>{item.body}</p>

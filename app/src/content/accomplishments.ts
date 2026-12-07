@@ -24,15 +24,15 @@ export const accomplishments: Accomplishment[] = [
     verification: 'confirmed',
   },
   {
-    id: 'anthropic-dual-foundations-2026',
-    title: 'Earned dual Anthropic professional certifications',
-    organization: 'Anthropic',
-    date: '2026-11',
+    id: 'nsf-ai-edge-2026',
+    title: 'Selected for NSF AI-EDGE research experience',
+    organization: 'NSF AI-EDGE / The Ohio State University',
+    date: '2026-06',
     summary:
-      'Claude Certified Architect Foundations (Nov 2026) and Claude Certified Developer Foundations (Dec 2026).',
+      'Selected for an NSF-supported summer research experience on distributed AI, generative models, security, and multi-agent systems.',
     featured: true,
-    category: 'credential',
-    verification: 'confirmed',
+    category: 'selection',
+    verification: 'needs-review',
   },
   {
     id: 'hls4ml-2024',

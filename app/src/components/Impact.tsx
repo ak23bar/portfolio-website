@@ -1,8 +1,11 @@
 import { impact } from '../content/impact'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function Impact() {
+  const root = useScrollReveal('.impact-item')
+
   return (
-    <section id="impact" className="impact">
+    <section id="impact" className="impact" ref={root}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="section-label">impact</h2>
