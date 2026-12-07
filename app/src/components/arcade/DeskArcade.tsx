@@ -72,7 +72,7 @@ export function DeskArcade({ open, onClose }: Props) {
               {meta.id === 'tiles' ? <TilesGame active={open && selected === 'tiles'} /> : null}
             </Suspense>
           ) : (
-            <p className="mono desk-arcade-loading">cabinet reserved — coming soon</p>
+            <p className="mono desk-arcade-loading">cabinet reserved · coming soon</p>
           )}
         </div>
       </div>

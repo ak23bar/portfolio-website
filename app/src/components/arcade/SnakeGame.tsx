@@ -194,7 +194,7 @@ export function SnakeGame({ active }: Props) {
         ctx.fillText('arrows / swipe to trace', w / 2 - 78, h / 2)
       } else if (!alive) {
         ctx.fillStyle = '#eef2f7'
-        ctx.fillText('trace broken — tap to retry', w / 2 - 88, h / 2)
+        ctx.fillText('trace broken · tap to retry', w / 2 - 88, h / 2)
       }
 
       raf = requestAnimationFrame(draw)

@@ -171,7 +171,7 @@ export function RunnerGame({ active }: Props) {
         ctx.fillText('Space / tap to run', w / 2 - 70, h / 2)
       } else if (dead) {
         ctx.fillStyle = '#eef2f7'
-        ctx.fillText('signal lost — tap to retry', w / 2 - 90, h / 2)
+        ctx.fillText('signal lost · tap to retry', w / 2 - 90, h / 2)
       }
 
       raf = requestAnimationFrame(tick)

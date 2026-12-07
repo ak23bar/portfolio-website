@@ -9,11 +9,11 @@ export const profile = {
   support:
     'My work spans enterprise AI, independent research, hardware/software co-design, education, and community engagement.',
   deskInvite:
-    'The scene on the right is interactive. Open a desk layer for a short technical note — or sit down when you want the arcade.',
+    'The scene on the right is interactive. Open a desk layer for a short technical note, or sit down when you want the arcade.',
   principles: [
-    'Prefer systems people can run on a Monday over demos that only work on stage.',
-    'Trace failures from silicon and networks up through agents — not just the happy path.',
-    'If I cannot teach it clearly, I do not understand it well enough yet.',
+    'Ship systems people can run on a Monday, not demos that only work on stage.',
+    'Follow failures from silicon and networks up through agents, not just the happy path.',
+    'Measure progress by what stays reliable after the excitement fades.',
   ],
   askAbout: [
     { label: 'what I’m doing now', href: '#now' },

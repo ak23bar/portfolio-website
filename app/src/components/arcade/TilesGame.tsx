@@ -181,7 +181,7 @@ export function TilesGame({ active }: Props) {
           </button>
         </div>
       </div>
-      {over ? <p className="tiles-over mono">board locked — restart</p> : null}
+      {over ? <p className="tiles-over mono">board locked · restart</p> : null}
       <p className="tiles-hint mono">arrows / WASD to merge</p>
     </div>
   )
