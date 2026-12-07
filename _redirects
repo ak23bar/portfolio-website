@@ -1,5 +1,2 @@
-# Professional static homepage is the live root.
-# React desk HQ remains available under /hq (preview).
-/hq     /hq/index.html   200
-/hq/    /hq/index.html   200
-/now    /index.html      200
+# React personal HQ is live root. Matrix stays at /matrix/.
+/now    /index.html   200
