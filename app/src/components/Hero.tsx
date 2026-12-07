@@ -1,6 +1,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
+import { deskDefault, deskHotspots } from '../content/desk'
 import { profile } from '../content/profile'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
@@ -11,6 +12,12 @@ const HeroScene = lazy(() =>
 export function Hero() {
   const reducedMotion = usePrefersReducedMotion()
   const root = useRef<HTMLElement>(null)
+  const [activeId, setActiveId] = useState<string | null>('agents')
+
+  const detail = useMemo(() => {
+    if (!activeId) return deskDefault
+    return deskHotspots.find((h) => h.id === activeId) ?? deskDefault
+  }, [activeId])
 
   useGSAP(
     () => {
@@ -79,8 +86,32 @@ export function Hero() {
 
         <figure className="hero-3d">
           <Suspense fallback={<div className="hero-canvas hero-canvas--fallback" />}>
-            <HeroScene reducedMotion={reducedMotion} />
+            <HeroScene
+              reducedMotion={reducedMotion}
+              activeId={activeId}
+              onSelect={(id) => setActiveId(id || null)}
+            />
           </Suspense>
+          <figcaption className="desk-panel">
+            <p className="desk-panel-kicker mono">
+              {'label' in detail ? detail.label : 'Explore'}
+            </p>
+            <h2 className="desk-panel-title">{detail.title}</h2>
+            <p className="desk-panel-body">{detail.body}</p>
+            <ul className="desk-hotspot-list" aria-label="Desk layers">
+              {deskHotspots.map((h) => (
+                <li key={h.id}>
+                  <button
+                    type="button"
+                    className={activeId === h.id ? 'is-active' : undefined}
+                    onClick={() => setActiveId(h.id)}
+                  >
+                    {h.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </figcaption>
         </figure>
       </div>
     </section>
