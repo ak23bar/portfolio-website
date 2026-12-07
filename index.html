@@ -20,10 +20,8 @@
 <meta name="twitter:image" content="https://akaman.dev/assets/files/og-professional.png">
 
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/pro.css?v=adi-proto-20261207">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/pro.css?v=linkedin-20261207">
 
 <script>
 /* Flags JS before first paint so scroll-reveal targets start hidden without a
@@ -74,10 +72,10 @@
 <main id="main">
 
   <section id="home" class="hero">
-    <div class="wrap hero-stage">
+    <div class="wrap hero-grid">
+
       <div class="hero-copy">
-        <p class="hero-eyebrow mono">Enterprise AI &middot; AHEAD</p>
-        <h1 class="hero-brand">Akbar Aman</h1>
+        <h1>Hi, I&rsquo;m Akbar.</h1>
         <p class="positioning mono">
           <span class="ident-anchor" aria-hidden="true">Computer Engineer</span>
           <span class="ident-sep" aria-hidden="true">/</span>
@@ -88,15 +86,22 @@
           </span>
           <span class="sr-only">Computer Engineer / AI and Systems Engineer</span>
         </p>
-        <p class="hero-thesis">I build systems that keep AI, software, and hardware honest in production.</p>
+        <p class="hero-thesis">I build across AI systems, software infrastructure,
+          and hardware.</p>
+        <p class="hero-support">My work spans governed agents, production platforms,
+          applied machine learning, embedded systems, and digital design, with a
+          focus on reliability, performance, and systems that hold up in practice.</p>
+        <p class="hero-role mono">Enterprise AI &middot; AHEAD</p>
         <ul class="hero-actions">
-          <li><a class="btn btn-primary" href="#projects">Selected work</a></li>
-          <li><a class="btn" href="/assets/files/Akbar_Resume.pdf?v=linkedin-fix-20261207">Resume</a></li>
-          <li><a class="btn-quiet" href="mailto:akbaraman797@gmail.com">Email</a></li>
+          <li><a href="#projects">Selected work</a></li>
+          <li><a href="/assets/files/Akbar_Resume.pdf?v=linkedin-fix-20261207">Resume</a></li>
+          <li><a href="https://github.com/ak23bar">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/akbar-aman">LinkedIn</a></li>
+          <li><a href="mailto:akbaraman797@gmail.com">Email</a></li>
         </ul>
       </div>
 
-      <aside class="hero-aside" aria-label="Profile and stack signature">
+      <div class="hero-visual">
         <figure class="hero-portrait">
           <img
             src="/assets/files/akbar-headshot.png"
@@ -106,208 +111,117 @@
             fetchpriority="high"
             decoding="async">
         </figure>
-        <div class="hero-stack-sig">
-          <svg class="topology topology--compact" viewBox="0 0 260 352" role="img" aria-label="Diagram of one engineering stack spanning six layers, from agent at the top down to runtime, api and state, systems and network, embedded and DSP, and fpga and HDL at the bottom. A dashed line marks the boundary from software into systems, and a second dashed line marks the boundary from systems into hardware. A single signal travels down the stack through every layer in order, then back up to the top, and repeats.">
-            <g class="topo-wire">
-              <line x1="20" y1="26" x2="20" y2="326"></line>
+        <svg class="topology" viewBox="0 0 260 352" role="img" aria-label="Diagram of one engineering stack spanning six layers, from agent at the top down to runtime, api and state, systems and network, embedded and DSP, and fpga and HDL at the bottom. A dashed line marks the boundary from software into systems, and a second dashed line marks the boundary from systems into hardware. A single signal travels down the stack through every layer in order, then back up to the top, and repeats.">
+          <g class="topo-wire">
+            <line x1="20" y1="26" x2="20" y2="326"></line>
+          </g>
+          <g class="topo-bound">
+            <line x1="6" y1="176" x2="254" y2="176"></line>
+            <line x1="6" y1="236" x2="254" y2="236"></line>
+            <text class="topo-bound-label" x="254" y="170">software / systems</text>
+            <text class="topo-bound-label" x="254" y="230">systems / hardware</text>
+          </g>
+          <g class="topo-nodes">
+            <g class="topo-layer topo-l1">
+              <circle class="topo-node" cx="20" cy="26" r="4"></circle>
+              <text class="topo-label" x="34" y="26">agent</text>
             </g>
-            <g class="topo-bound">
-              <line x1="6" y1="176" x2="254" y2="176"></line>
-              <line x1="6" y1="236" x2="254" y2="236"></line>
-              <text class="topo-bound-label" x="254" y="170">software / systems</text>
-              <text class="topo-bound-label" x="254" y="230">systems / hardware</text>
+            <g class="topo-layer topo-l2">
+              <circle class="topo-node" cx="20" cy="86" r="4"></circle>
+              <text class="topo-label" x="34" y="86">runtime</text>
             </g>
-            <g class="topo-nodes">
-              <g class="topo-layer topo-l1">
-                <circle class="topo-node" cx="20" cy="26" r="4"></circle>
-                <text class="topo-label" x="34" y="26">agent</text>
-              </g>
-              <g class="topo-layer topo-l2">
-                <circle class="topo-node" cx="20" cy="86" r="4"></circle>
-                <text class="topo-label" x="34" y="86">runtime</text>
-              </g>
-              <g class="topo-layer topo-l3">
-                <circle class="topo-node" cx="20" cy="146" r="4"></circle>
-                <text class="topo-label" x="34" y="146">api &#183; state</text>
-              </g>
-              <g class="topo-layer topo-l4">
-                <circle class="topo-node" cx="20" cy="206" r="4"></circle>
-                <text class="topo-label" x="34" y="206">systems &#183; network</text>
-              </g>
-              <g class="topo-layer topo-l5">
-                <circle class="topo-node" cx="20" cy="266" r="4"></circle>
-                <text class="topo-label" x="34" y="266">embedded &#183; dsp</text>
-              </g>
-              <g class="topo-layer topo-l6">
-                <circle class="topo-node" cx="20" cy="326" r="4"></circle>
-                <text class="topo-label" x="34" y="326">fpga &#183; hdl</text>
-              </g>
+            <g class="topo-layer topo-l3">
+              <circle class="topo-node" cx="20" cy="146" r="4"></circle>
+              <text class="topo-label" x="34" y="146">api &#183; state</text>
             </g>
-            <circle class="topo-packet" cx="20" cy="26" r="2.5"></circle>
-          </svg>
-          <p class="hero-visual-caption mono">stack signature</p>
-        </div>
-      </aside>
+            <g class="topo-layer topo-l4">
+              <circle class="topo-node" cx="20" cy="206" r="4"></circle>
+              <text class="topo-label" x="34" y="206">systems &#183; network</text>
+            </g>
+            <g class="topo-layer topo-l5">
+              <circle class="topo-node" cx="20" cy="266" r="4"></circle>
+              <text class="topo-label" x="34" y="266">embedded &#183; dsp</text>
+            </g>
+            <g class="topo-layer topo-l6">
+              <circle class="topo-node" cx="20" cy="326" r="4"></circle>
+              <text class="topo-label" x="34" y="326">fpga &#183; hdl</text>
+            </g>
+          </g>
+          <circle class="topo-packet" cx="20" cy="26" r="2.5"></circle>
+        </svg>
+        <p class="hero-visual-caption mono">across abstraction layers</p>
+      </div>
+
     </div>
   </section>
 
-  <section id="projects" class="work">
+  <section id="projects" class="systems">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="section-label">selected work</h2>
-        <p class="section-lede">Three systems that show how I design, measure, and ship across AI, research, and hardware.</p>
-      </div>
+      <h2 class="section-label reveal">selected work &amp; research</h2>
 
-      <article class="case case--lead reveal" data-expandable>
-        <div class="case-media" aria-hidden="true">
-          <svg class="case-art case-art--sage" viewBox="0 0 640 360" focusable="false">
-            <defs>
-              <linearGradient id="sage-glow" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#7ee787" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#7ee787" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <rect width="640" height="360" fill="#0d0d0d"/>
-            <circle cx="120" cy="180" r="120" fill="url(#sage-glow)"/>
-            <g fill="none" stroke="#2a2a2a" stroke-width="1.5">
-              <rect x="70" y="70" width="140" height="90" rx="8"/>
-              <rect x="250" y="110" width="150" height="140" rx="8"/>
-              <rect x="450" y="80" width="120" height="70" rx="8"/>
-              <rect x="450" y="190" width="120" height="70" rx="8"/>
-              <path d="M210 115 H250 M210 140 H250 M325 180 H450 M325 220 H450"/>
-            </g>
-            <g fill="#7ee787">
-              <circle cx="140" cy="105" r="4">
-                <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
-              </circle>
-              <circle cx="325" cy="180" r="4">
-                <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
-              </circle>
-              <circle cx="510" cy="115" r="4">
-                <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.8s" repeatCount="indefinite"/>
-              </circle>
-            </g>
-            <text x="86" y="124" fill="#8a8a8a" font-family="Fira Code, monospace" font-size="12">agent</text>
-            <text x="270" y="175" fill="#e8e8e8" font-family="Fira Code, monospace" font-size="13">policy gate</text>
-            <text x="470" y="120" fill="#8a8a8a" font-family="Fira Code, monospace" font-size="12">mcp tools</text>
-            <text x="470" y="230" fill="#8a8a8a" font-family="Fira Code, monospace" font-size="12">approval</text>
-            <text x="70" y="320" fill="#7ee787" font-family="Fira Code, monospace" font-size="11">governed execution</text>
-          </svg>
+      <article class="system system--lead system--interactive reveal" data-expandable>
+        <p class="system-index mono">01 / governed ai</p>
+        <h3>SAGE &ndash; Secure Agentic Governed Execution</h3>
+        <p class="system-thesis">How can an agent carry work across sessions while keeping its
+          permissions and approvals explicit?</p>
+        <p class="system-desc">I’m designing a provider-agnostic orchestration layer that preserves
+          context across runs, connects tools through Model Context Protocol (MCP), and supports
+          interchangeable execution harnesses. Policy checks determine what the agent can do,
+          and consequential actions can require human approval.</p>
+        <div class="system-panel" hidden>
+          <dl class="system-spec">
+            <dt>scope</dt>         <dd>AI-executed work and reusable AI artifacts</dd>
+            <dt>context</dt>       <dd>Persistent state across governed workflows</dd>
+            <dt>authorization</dt> <dd>Explicit permission and execution boundaries</dd>
+            <dt>oversight</dt>     <dd>Human-in-the-loop controls</dd>
+          </dl>
+          <p class="system-evidence mono">Independent research &middot; architecture in development<br>SAGE supersedes the Governed Platform for Support (GPS).</p>
         </div>
-        <div class="case-body">
-          <p class="case-index mono">01 / governed ai</p>
-          <h3>SAGE</h3>
-          <p class="case-title">Secure Agentic Governed Execution</p>
-          <p class="case-thesis">How can an agent carry work across sessions while keeping permissions and approvals explicit?</p>
-          <p class="case-desc">A provider-agnostic orchestration layer that preserves context across runs, connects tools through MCP, and supports interchangeable execution harnesses. Policy checks decide what the agent can do; consequential actions can require human approval.</p>
-          <div class="case-panel" hidden>
-            <dl class="system-spec">
-              <dt>scope</dt>         <dd>AI-executed work and reusable AI artifacts</dd>
-              <dt>context</dt>       <dd>Persistent state across governed workflows</dd>
-              <dt>authorization</dt> <dd>Explicit permission and execution boundaries</dd>
-              <dt>oversight</dt>     <dd>Human-in-the-loop controls</dd>
-            </dl>
-            <p class="case-evidence mono">Independent research &middot; architecture in development<br>SAGE supersedes the Governed Platform for Support (GPS).</p>
-          </div>
-          <p class="case-tech mono">Agent orchestration &middot; MCP &middot; Policy enforcement</p>
-          <div class="case-footer">
-            <button type="button" class="case-toggle mono" aria-expanded="false" data-label-open="Hide system map" data-label-closed="Show system map">Show system map</button>
-            <ul class="case-links mono">
-              <li><a href="https://github.com/AKA-Services/SAGE" target="_blank" rel="noopener noreferrer">github repo</a></li>
-            </ul>
-          </div>
+        <p class="system-tech mono">Agent orchestration &middot; MCP &middot; Policy enforcement</p>
+        <div class="system-footer">
+          <button type="button" class="system-toggle mono" aria-expanded="false">Show system map</button>
+          <ul class="system-links mono">
+            <li><a href="https://github.com/AKA-Services/SAGE" target="_blank" rel="noopener noreferrer" aria-label="SAGE Secure Agentic Governed Execution repository on GitHub">github repo</a></li>
+          </ul>
         </div>
       </article>
 
-      <article class="case reveal" data-expandable>
-        <div class="case-media" aria-hidden="true">
-          <svg class="case-art case-art--chess" viewBox="0 0 640 360" focusable="false">
-            <rect width="640" height="360" fill="#0d0d0d"/>
-            <g opacity="0.9">
-              <path d="M320 40 L320 90" stroke="#2e2e2e" stroke-width="1.5"/>
-              <path d="M320 90 L180 160 M320 90 L460 160" stroke="#2e2e2e" stroke-width="1.5"/>
-              <path d="M180 160 L120 240 M180 160 L240 240 M460 160 L400 240 M460 160 L520 240" stroke="#2e2e2e" stroke-width="1.5"/>
-              <circle cx="320" cy="40" r="8" fill="#111" stroke="#7ee787" stroke-width="1.5"/>
-              <circle cx="320" cy="90" r="7" fill="#111" stroke="#7ee787" stroke-width="1.5"/>
-              <circle cx="180" cy="160" r="6" fill="#111" stroke="#4d4d4d" stroke-width="1.5"/>
-              <circle cx="460" cy="160" r="6" fill="#111" stroke="#4d4d4d" stroke-width="1.5"/>
-              <circle cx="120" cy="240" r="5" fill="#111" stroke="#4d4d4d" stroke-width="1.5"/>
-              <circle cx="240" cy="240" r="5" fill="#111" stroke="#7ee787" stroke-width="1.5"/>
-              <circle cx="400" cy="240" r="5" fill="#111" stroke="#4d4d4d" stroke-width="1.5"/>
-              <circle cx="520" cy="240" r="5" fill="#111" stroke="#4d4d4d" stroke-width="1.5"/>
-            </g>
-            <g font-family="Fira Code, monospace" font-size="11" fill="#8a8a8a">
-              <text x="70" y="300">minimax</text>
-              <text x="280" y="300" fill="#7ee787">mcts</text>
-              <text x="470" y="300">verified positions</text>
-            </g>
-            <rect x="268" y="286" width="52" height="2" fill="#7ee787">
-              <animate attributeName="x" values="268;320;268" dur="4s" repeatCount="indefinite"/>
-            </rect>
-          </svg>
+      <article class="system system--interactive reveal" data-expandable>
+        <p class="system-index mono">02 / ml research</p>
+        <h3>Machine Learning, Chess &amp; Mathematics Research</h3>
+        <p class="system-thesis">How do deterministic and stochastic searches compare when
+          evaluated against verified positions?</p>
+        <p class="system-desc">I led faculty-supervised research at UIC, implemented Minimax and
+          Monte Carlo Tree Search in Python, and benchmarked accuracy, runtime, and search
+          complexity. I authored and presented the research poster.</p>
+        <div class="system-panel" hidden>
+          <p class="system-evidence mono">260+ benchmark trials across 20 exhaustively verified positions<br>Poster authored and presented under UIC MSCS MURL supervision.</p>
         </div>
-        <div class="case-body">
-          <p class="case-index mono">02 / ml research</p>
-          <h3>Chess &amp; search evaluation</h3>
-          <p class="case-thesis">How do deterministic and stochastic searches compare when evaluated against verified positions?</p>
-          <p class="case-desc">Faculty-supervised research at UIC comparing Minimax and Monte Carlo Tree Search. I implemented both in Python, benchmarked accuracy, runtime, and search complexity, and authored the research poster.</p>
-          <div class="case-panel" hidden>
-            <p class="case-evidence mono">260+ benchmark trials across 20 exhaustively verified positions<br>Poster authored and presented under UIC MSCS MURL supervision.</p>
-          </div>
-          <p class="case-tech mono">Python &middot; Minimax &middot; Monte Carlo Tree Search</p>
-          <div class="case-footer">
-            <button type="button" class="case-toggle mono" aria-expanded="false" data-label-open="Hide evidence" data-label-closed="Show evidence">Show evidence</button>
-            <ul class="case-links mono">
-              <li><a href="https://github.com/ak23bar/murl-chess">research repository</a></li>
-            </ul>
-          </div>
+        <p class="system-tech mono">Python &middot; Minimax &middot; Monte Carlo Tree Search</p>
+        <div class="system-footer">
+          <button type="button" class="system-toggle mono" aria-expanded="false">Show evidence</button>
+          <ul class="system-links mono">
+            <li><a href="https://github.com/ak23bar/murl-chess">chess research repository</a></li>
+          </ul>
         </div>
       </article>
 
-      <article class="case reveal" data-expandable>
-        <div class="case-media" aria-hidden="true">
-          <svg class="case-art case-art--fpga" viewBox="0 0 640 360" focusable="false">
-            <rect width="640" height="360" fill="#0d0d0d"/>
-            <g fill="none" stroke="#2a2a2a" stroke-width="1.5">
-              <rect x="60" y="120" width="100" height="120" rx="6"/>
-              <rect x="200" y="100" width="120" height="160" rx="6"/>
-              <rect x="360" y="120" width="100" height="120" rx="6"/>
-              <rect x="500" y="140" width="80" height="80" rx="6"/>
-              <path d="M160 180 H200 M320 180 H360 M460 180 H500"/>
-            </g>
-            <g stroke="#7ee787" stroke-width="2" fill="none">
-              <path d="M80 200 H140">
-                <animate attributeName="stroke-dasharray" values="0 60;60 0" dur="1.6s" repeatCount="indefinite"/>
-              </path>
-              <path d="M220 160 H300 M220 200 H300 M220 240 H300">
-                <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite"/>
-              </path>
-            </g>
-            <g font-family="Fira Code, monospace" font-size="11" fill="#8a8a8a">
-              <text x="78" y="150">signal</text>
-              <text x="230" y="130" fill="#e8e8e8">hls kernel</text>
-              <text x="382" y="150">rtl</text>
-              <text x="516" y="175">pynq</text>
-              <text x="60" y="300" fill="#7ee787">100 MHz &middot; 278/278 match</text>
-            </g>
-          </svg>
+      <article class="system system--interactive reveal" data-expandable>
+        <p class="system-index mono">03 / fpga acceleration</p>
+        <h3>PocketFilter &ndash; FPGA Accelerator for Real-Time DNA Target Detection</h3>
+        <p class="system-thesis">Can a portable FPGA handle real-time nanopore DNA target detection without a GPU?</p>
+        <p class="system-desc">I lead C++ kernel development, Python reference-model validation,
+          and PYNQ integration for this senior design project. RTL co-simulation matched the reference
+          output on all 278 test cases, and the design met timing at 100 MHz.</p>
+        <div class="system-panel" hidden>
+          <p class="system-evidence mono">Faculty-sponsored senior design &middot; In development<br>Exact RTL co-simulation agreement on 278 cases &middot; 100 MHz timing closure</p>
         </div>
-        <div class="case-body">
-          <p class="case-index mono">03 / fpga acceleration</p>
-          <h3>PocketFilter</h3>
-          <p class="case-title">FPGA accelerator for real-time DNA target detection</p>
-          <p class="case-thesis">Can a portable FPGA handle real-time nanopore DNA target detection without a GPU?</p>
-          <p class="case-desc">Senior design leadership across C++ kernel development, Python reference-model validation, and PYNQ integration. RTL co-simulation matched the reference on all 278 test cases and met timing at 100 MHz.</p>
-          <div class="case-panel" hidden>
-            <p class="case-evidence mono">Faculty-sponsored senior design &middot; In development<br>Exact RTL co-simulation agreement on 278 cases &middot; 100 MHz timing closure</p>
-          </div>
-          <p class="case-tech mono">C++ &middot; Python &middot; Vitis HLS &middot; Vivado &middot; PYNQ</p>
-          <div class="case-footer">
-            <button type="button" class="case-toggle mono" aria-expanded="false" data-label-open="Hide evidence" data-label-closed="Show evidence">Show evidence</button>
-            <ul class="case-links mono">
-              <li><a href="https://github.com/Team-12R/PocketFilter">PocketFilter repository</a></li>
-            </ul>
-          </div>
+        <p class="system-tech mono">C++ &middot; Python &middot; Vitis HLS &middot; Vivado &middot; PYNQ</p>
+        <div class="system-footer">
+          <button type="button" class="system-toggle mono" aria-expanded="false">Show evidence</button>
+          <ul class="system-links mono">
+            <li><a href="https://github.com/Team-12R/PocketFilter">PocketFilter repository</a></li>
+          </ul>
         </div>
       </article>
 
@@ -317,26 +231,30 @@
 
   <section id="experience" class="experience">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="section-label">where I&rsquo;ve applied it</h2>
-        <p class="section-lede">Production AI at AHEAD, model evaluation at LinkedIn, research and teaching at UIC.</p>
-      </div>
+      <h2 class="section-label reveal">where I’ve applied it</h2>
 
       <article class="role role--current reveal">
         <h3>Making AI skills reusable at AHEAD</h3>
-        <p class="role-org mono">Enterprise AI Intern &middot; Year-round &middot; Hybrid, Chicago</p>
-        <p class="role-desc">I built an internal Skills Marketplace after identifying gaps in how teams shared and governed AI skills. GitHub CI validates submissions, runs model evaluations, and routes approvals before skills are distributed to Glean and Claude. That ownership earned a performance-based extension into a year-round role.</p>
+        <p class="role-org mono">Enterprise AI Intern &middot; Year-round</p>
+        <p class="role-desc">I built an internal Skills Marketplace after identifying gaps in how
+          teams shared and governed AI skills. GitHub CI validates submissions, runs model
+          evaluations, and routes approvals before skills are distributed to Glean and Claude.
+          That ownership also earned a performance-based extension into a year-round role.</p>
       </article>
 
       <article class="role reveal">
         <h3>Evaluating models at LinkedIn</h3>
         <p class="role-org mono">AI Trainer, Model Evaluation &amp; Safety &middot; Apr–Dec 2026</p>
-        <p class="role-line">I designed software engineering and information systems tasks for model training and evaluation. In a separate safety engagement, I used adversarial prompts and structured evaluations to document failures in reasoning, coding, safety, and instruction following.</p>
+        <p class="role-line">I designed software engineering and information systems tasks for model
+          training and evaluation. In a separate safety engagement, I used adversarial prompts and
+          structured evaluations to document failures in reasoning, coding, safety, and instruction following.</p>
       </article>
 
       <article class="role reveal">
         <h3>Research and teaching at UIC</h3>
-        <p class="role-line">I led a five-member Vision Mamba prototyping team that improved edge inference accuracy by 30% over baselines. I also served two terms as a computer science TA and four terms as an Engineering Success Mentor and Lecturer supporting 200+ students.</p>
+        <p class="role-line">I led a five-member Vision Mamba prototyping team that improved edge
+          inference accuracy by 30% over baselines. I also served two terms as a computer science TA
+          and four terms as an Engineering Success Mentor and Lecturer supporting 200+ students.</p>
       </article>
 
       <p class="role-education mono reveal">B.S. Computer Engineering, University of Illinois Chicago &middot; Expected May 2027<br>
@@ -348,25 +266,25 @@
 
   <section id="presence" class="presence">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="section-label">presence &amp; community</h2>
-        <p class="section-lede">Speaking, global collaboration, and credentials that back the work.</p>
-      </div>
-      <div class="presence-strip">
-        <article class="presence-item reveal">
+      <h2 class="section-label reveal">presence &amp; community</h2>
+      <div class="presence-grid">
+        <article class="presence-card reveal">
           <p class="presence-kicker mono">speaking</p>
           <h3>Organizer and panelist, AI careers at UIC</h3>
-          <p>Brought AHEAD and Claude Community Chicago to campus, then joined the panel on AI careers and engineering practice.</p>
+          <p>Helped bring AHEAD and Claude Community Chicago to campus for a conversation on AI,
+            career readiness, and engineering practice, then joined the panel.</p>
         </article>
-        <article class="presence-item reveal">
+        <article class="presence-card reveal">
           <p class="presence-kicker mono">global shapers</p>
-          <h3>Chicago Hub &middot; Youth Tech Assembly</h3>
-          <p>WEF Global Shapers research on how AI reshapes young people&rsquo;s education and work, including fieldwork and stakeholder interviews.</p>
+          <h3>Chicago Hub &middot; Global Youth Tech Assembly</h3>
+          <p>Contributing to WEF Global Shapers research on how AI is reshaping young people’s
+            education and work, including fieldwork outreach and stakeholder interviews.</p>
         </article>
-        <article class="presence-item reveal">
+        <article class="presence-card reveal">
           <p class="presence-kicker mono">credentials</p>
           <h3>Agent stack certifications</h3>
-          <p>Anthropic Claude Architect and Developer Foundations, Google multi-agent deployment, AWS Agentic AI demonstrated.</p>
+          <p>Anthropic Claude Architect and Developer Foundations, Google multi-agent deployment,
+            and AWS Agentic AI demonstrated, with deeper matrix archive available.</p>
         </article>
       </div>
     </div>
@@ -396,7 +314,8 @@
 <footer id="contact" class="site-footer">
   <div class="wrap reveal">
     <h2 class="section-label">contact</h2>
-    <p class="footer-lede">Open to 2027 full-time roles, select consulting engagements, and technical collaboration.</p>
+    <p>Open to 2027 full-time roles, select consulting
+       engagements, and technical collaboration. Connect with me via email or LinkedIn, or view my resume.</p>
     <ul class="footer-links">
       <li><a href="mailto:akbaraman797@gmail.com">akbaraman797@gmail.com</a></li>
       <li><a href="https://github.com/ak23bar">GitHub</a></li>
@@ -409,6 +328,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/pro.js?v=adi-proto-20261207" defer></script>
+<script src="/assets/js/pro.js?v=linkedin-20261207" defer></script>
 </body>
 </html>
