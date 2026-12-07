@@ -22,6 +22,7 @@ export function TopBarRunner() {
     let lastY = window.scrollY
     let dir = 1
     let idleTimer = 0
+    let lastPose: Pose = 'point'
 
     const nameAnchorX = () => {
       const mark = document.querySelector('.wordmark') as HTMLElement | null
@@ -70,6 +71,13 @@ export function TopBarRunner() {
       agent.dataset.pose = pose
       agent.dataset.running = pose === 'run' && agent.dataset.moving === 'true' ? 'true' : 'false'
       agent.dataset.driving = pose === 'car' && agent.dataset.moving === 'true' ? 'true' : 'false'
+      if (pose === 'car' && lastPose !== 'car') {
+        agent.dataset.hop = 'true'
+        window.setTimeout(() => {
+          agent.dataset.hop = 'false'
+        }, 450)
+      }
+      lastPose = pose
       agent.style.transform = `translate3d(${x}px, 0, 0) scaleX(${face})`
       track.style.setProperty('--runner-progress', `${(progress * 100).toFixed(2)}%`)
     }
