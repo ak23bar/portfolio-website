@@ -90,14 +90,20 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   backdrop-filter: blur(12px);
 }
 
+.header-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block: 0;
+}
+
 .header-runner {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 26px;
+  position: relative;
+  width: 100%;
+  height: 22px;
   pointer-events: none;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .header-runner-track {
@@ -128,11 +134,15 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   position: absolute;
   left: 0;
   bottom: 1px;
-  width: 40px;
+  width: 28px;
   height: 24px;
   will-change: transform;
   transform: translate3d(0, 0, 0);
   transform-origin: center bottom;
+}
+
+.header-runner-agent[data-pose='car'] {
+  width: 40px;
 }
 
 .header-runner-agent svg {
@@ -308,9 +318,9 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
-  min-height: 56px;
-  padding-block: 0.35rem;
-  padding-bottom: 0.7rem;
+  width: 100%;
+  min-height: 52px;
+  padding-block: 0.45rem 0.15rem;
 }
 
 .wordmark {
@@ -1405,7 +1415,7 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
 @media (max-width: 640px) {
   .header-inner {
     align-items: flex-start;
-    padding-block: 0.65rem;
+    padding-block: 0.55rem 0.1rem;
     max-width: 100%;
   }
 

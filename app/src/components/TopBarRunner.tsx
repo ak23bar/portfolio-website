@@ -26,12 +26,13 @@ export function TopBarRunner() {
 
     const nameAnchorX = () => {
       const mark = document.querySelector('.wordmark') as HTMLElement | null
-      if (!mark) return 8
+      if (!mark) return 0
       const trackBox = track.getBoundingClientRect()
       const markBox = mark.getBoundingClientRect()
-      // Sit under the start of "akbar@akaman" and point up at the name.
-      const target = markBox.left + Math.min(36, markBox.width * 0.28) - trackBox.left
-      return Math.max(4, target - agent.offsetWidth * 0.35)
+      // Park under the first letters; tip of the up-arrow is ~14px into the foot SVG.
+      const tipInAgent = 14
+      const underFirstGlyph = markBox.left - trackBox.left + 8
+      return Math.max(0, underFirstGlyph - tipInAgent)
     }
 
     const poseFor = (progress: number): Pose => {
@@ -40,7 +41,7 @@ export function TopBarRunner() {
       return 'car'
     }
 
-    // Foot segment: name → near mid. Car segment: mid → end (with a tiny hop).
+    // Foot segment: name → near mid. Car segment: mid → end.
     const xFor = (progress: number, span: number, startX: number) => {
       const mid = span * 0.48
       if (progress < 0.035) return startX
@@ -49,7 +50,6 @@ export function TopBarRunner() {
         const eased = t * t * (3 - 2 * t)
         return startX + (mid - startX) * eased
       }
-      // Brief pause/hop into the car around 0.42–0.48, then cruise.
       if (progress < 0.48) return mid
       const t = (progress - 0.48) / (1 - 0.48)
       const eased = t * t * (3 - 2 * t)
@@ -62,11 +62,10 @@ export function TopBarRunner() {
       const max = Math.max(1, doc.scrollHeight - window.innerHeight)
       const progress = Math.min(1, Math.max(0, window.scrollY / max))
       const span = Math.max(0, track.clientWidth - agent.offsetWidth)
-      const startX = Math.min(nameAnchorX(), span * 0.2)
+      const startX = Math.min(nameAnchorX(), span)
       const x = xFor(progress, span, startX)
       const pose = poseFor(progress)
 
-      // Pointing pose faces the wordmark (leftish); otherwise follow travel.
       const face = pose === 'point' ? 1 : dir
       agent.dataset.pose = pose
       agent.dataset.running = pose === 'run' && agent.dataset.moving === 'true' ? 'true' : 'false'
@@ -127,8 +126,8 @@ export function TopBarRunner() {
           data-running="false"
           data-driving="false"
           data-moving="false"
+          data-hop="false"
         >
-          {/* On foot */}
           <svg className="runner-on-foot" viewBox="0 0 32 28" width="28" height="24" focusable="false">
             <rect className="runner-body" x="10" y="8" width="12" height="10" rx="2" />
             <rect className="runner-screen" x="12" y="10" width="8" height="5" rx="1" />
@@ -140,7 +139,6 @@ export function TopBarRunner() {
             <path className="runner-point" d="M16 8 L16 1 M16 1 L13 4 M16 1 L19 4" />
           </svg>
 
-          {/* Bit in a goofy little roadster */}
           <svg className="runner-in-car" viewBox="0 0 44 26" width="40" height="24" focusable="false">
             <path
               className="runner-car-body"
