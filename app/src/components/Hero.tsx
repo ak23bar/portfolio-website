@@ -1,20 +1,20 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deskDefault, deskHotspots } from '../content/desk'
 import { profile } from '../content/profile'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-
-const HeroScene = lazy(() =>
-  import('./HeroScene').then((m) => ({ default: m.HeroScene })),
-)
+import { HeroScene } from './HeroScene'
 
 export function Hero() {
   const reducedMotion = usePrefersReducedMotion()
   const root = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const [activeId, setActiveId] = useState<string | null>('agents')
   const [fullscreen, setFullscreen] = useState(false)
   const [seated, setSeated] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [resizeNonce, setResizeNonce] = useState(0)
 
   const detail = useMemo(() => {
     if (!activeId) return deskDefault
@@ -26,18 +26,11 @@ export function Hero() {
       if (reducedMotion) return
       const ctx = gsap.context(() => {
         gsap.from('.hero-copy > *', {
-          y: 28,
+          y: 18,
           opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power3.out',
-        })
-        gsap.from('.hero-3d', {
-          x: 40,
-          opacity: 0,
-          duration: 1.1,
-          delay: 0.15,
-          ease: 'power3.out',
+          duration: 0.55,
+          stagger: 0.06,
+          ease: 'power2.out',
         })
       }, root)
       return () => ctx.revert()
@@ -46,9 +39,27 @@ export function Hero() {
   )
 
   useEffect(() => {
+    const sync = () => {
+      const el = document.fullscreenElement
+      const active = !!el && el === stageRef.current
+      setFullscreen(active)
+      setResizeNonce((n) => n + 1)
+      window.setTimeout(() => window.dispatchEvent(new Event('resize')), 50)
+    }
+    document.addEventListener('fullscreenchange', sync)
+    document.addEventListener('webkitfullscreenchange', sync as EventListener)
+    return () => {
+      document.removeEventListener('fullscreenchange', sync)
+      document.removeEventListener('webkitfullscreenchange', sync as EventListener)
+    }
+  }, [])
+
+  useEffect(() => {
     if (!fullscreen) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setFullscreen(false)
+      if (e.key === 'Escape' && document.fullscreenElement) {
+        void document.exitFullscreen().catch(() => undefined)
+      }
     }
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
@@ -57,6 +68,42 @@ export function Hero() {
       window.removeEventListener('keydown', onKey)
     }
   }, [fullscreen])
+
+  const toggleFullscreen = useCallback(async () => {
+    const stage = stageRef.current
+    if (!stage) return
+
+    const doc = document as Document & {
+      webkitExitFullscreen?: () => Promise<void> | void
+      webkitFullscreenElement?: Element | null
+    }
+    const el = stage as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void
+    }
+    const active = doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null
+
+    try {
+      if (active) {
+        if (doc.exitFullscreen) await doc.exitFullscreen()
+        else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen()
+        else {
+          setFullscreen(false)
+          setResizeNonce((n) => n + 1)
+        }
+      } else if (el.requestFullscreen) {
+        await el.requestFullscreen()
+      } else if (el.webkitRequestFullscreen) {
+        await el.webkitRequestFullscreen()
+      } else {
+        setFullscreen(true)
+        setResizeNonce((n) => n + 1)
+      }
+    } catch {
+      // API denied / unavailable — CSS fixed fullscreen fallback
+      setFullscreen((v) => !v)
+      setResizeNonce((n) => n + 1)
+    }
+  }, [])
 
   const select = (id: string) => {
     setActiveId(id || null)
@@ -96,6 +143,7 @@ export function Hero() {
                 width={400}
                 height={400}
                 decoding="async"
+                fetchPriority="high"
               />
             </figure>
             <div>
@@ -126,7 +174,10 @@ export function Hero() {
         </header>
 
         <figure className="hero-3d">
-          <div className={fullscreen ? 'hero-stage hero-stage--full' : 'hero-stage'}>
+          <div
+            ref={stageRef}
+            className={fullscreen ? 'hero-stage hero-stage--full' : 'hero-stage'}
+          >
             <div className="hero-stage-toolbar">
               <button
                 type="button"
@@ -139,23 +190,26 @@ export function Hero() {
               <button
                 type="button"
                 className="desk-tool-btn mono"
-                onClick={() => setFullscreen((v) => !v)}
+                onClick={() => void toggleFullscreen()}
                 aria-pressed={fullscreen}
               >
                 {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
               </button>
             </div>
-            <Suspense fallback={<div className="hero-canvas hero-canvas--fallback" />}>
-              <div className="hero-canvas">
-                <HeroScene
-                  reducedMotion={reducedMotion}
-                  activeId={activeId}
-                  seated={seated}
-                  onSelect={select}
-                  onSit={() => setSeated(true)}
-                />
+            <div className={`hero-canvas${ready ? ' is-ready' : ''}`}>
+              <HeroScene
+                reducedMotion={reducedMotion}
+                activeId={activeId}
+                seated={seated}
+                onSelect={select}
+                onSit={() => setSeated(true)}
+                onReady={() => setReady(true)}
+                resizeNonce={resizeNonce}
+              />
+              <div className="hero-canvas-loading mono" aria-hidden={ready} aria-live="polite">
+                Loading desk…
               </div>
-            </Suspense>
+            </div>
             {fullscreen ? panel : null}
           </div>
           {!fullscreen ? <figcaption>{panel}</figcaption> : null}

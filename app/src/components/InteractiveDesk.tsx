@@ -86,9 +86,10 @@ export function InteractiveDesk({ animate, activeId, seated, onSelect, onSit }: 
 
   return (
     <Float
-      speed={animate && !seated ? 0.6 : 0}
-      floatIntensity={animate && !seated ? 0.05 : 0}
+      speed={animate && !seated ? 0.45 : 0}
+      floatIntensity={animate && !seated ? 0.03 : 0}
       rotationIntensity={0}
+      floatingRange={[-0.02, 0.02]}
     >
       <group ref={stage} position={[0, -0.4, 0]} scale={1.15}>
         {/* Desk */}
