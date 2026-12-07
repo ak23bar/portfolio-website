@@ -17,14 +17,14 @@ export const arcadeGames: ArcadeGameMeta[] = [
   {
     id: 'snake',
     title: 'Trace Snake',
-    blurb: 'Eat the hops. Coming soon.',
-    status: 'soon',
+    blurb: 'Steer the trace. Eat hops. Don’t collide.',
+    status: 'live',
   },
   {
     id: 'tiles',
     title: 'Merge Board',
-    blurb: '2048-style tiles. Coming soon.',
-    status: 'soon',
+    blurb: 'Slide and merge powers of two.',
+    status: 'live',
   },
 ]
 

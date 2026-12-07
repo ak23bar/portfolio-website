@@ -600,6 +600,95 @@
   cursor: pointer;
 }
 
+.tiles-game {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 0;
+  height: 100%;
+  align-content: start;
+}
+
+.tiles-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.tiles-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: #12151a;
+  aspect-ratio: 1;
+  max-height: min(100%, 280px);
+  width: min(100%, 280px);
+  margin-inline: auto;
+}
+
+.tiles-cell {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 2.5vw, 1.15rem);
+  background: #1a2029;
+  color: var(--text);
+}
+
+.tiles-cell.is-empty {
+  color: transparent;
+}
+
+.tiles-cell.is-low {
+  background: #243040;
+  color: #cfe3f2;
+}
+
+.tiles-cell.is-mid {
+  background: #2f5168;
+  color: #eef2f7;
+}
+
+.tiles-cell.is-high {
+  background: #3d7294;
+  color: #fff;
+}
+
+.tiles-cell.is-peak {
+  background: #7eb6d9;
+  color: #0d141a;
+}
+
+.tiles-controls {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+.tiles-controls-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.tiles-over,
+.tiles-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.tiles-over {
+  color: var(--accent-strong);
+}
+
 @media (max-width: 640px) {
   .desk-arcade-body {
     grid-template-columns: 1fr;

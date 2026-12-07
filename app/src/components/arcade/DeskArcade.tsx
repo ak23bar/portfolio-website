@@ -4,6 +4,12 @@ import { arcadeDefaultId, arcadeGames, type ArcadeGameId } from '../../content/a
 const RunnerGame = lazy(() =>
   import('./RunnerGame').then((m) => ({ default: m.RunnerGame })),
 )
+const SnakeGame = lazy(() =>
+  import('./SnakeGame').then((m) => ({ default: m.SnakeGame })),
+)
+const TilesGame = lazy(() =>
+  import('./TilesGame').then((m) => ({ default: m.TilesGame })),
+)
 
 type Props = {
   open: boolean
@@ -17,7 +23,6 @@ export function DeskArcade({ open, onClose }: Props) {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      // Let native fullscreen own Escape when active.
       if (document.fullscreenElement) return
       e.preventDefault()
       onClose()
@@ -60,9 +65,11 @@ export function DeskArcade({ open, onClose }: Props) {
 
         <div className="desk-arcade-stage">
           <p className="desk-arcade-blurb">{meta.blurb}</p>
-          {meta.status === 'live' && meta.id === 'runner' ? (
-            <Suspense fallback={<p className="mono desk-arcade-loading">booting runner…</p>}>
-              <RunnerGame active={open} />
+          {meta.status === 'live' ? (
+            <Suspense fallback={<p className="mono desk-arcade-loading">booting cabinet…</p>}>
+              {meta.id === 'runner' ? <RunnerGame active={open && selected === 'runner'} /> : null}
+              {meta.id === 'snake' ? <SnakeGame active={open && selected === 'snake'} /> : null}
+              {meta.id === 'tiles' ? <TilesGame active={open && selected === 'tiles'} /> : null}
             </Suspense>
           ) : (
             <p className="mono desk-arcade-loading">cabinet reserved — coming soon</p>

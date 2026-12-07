@@ -108,7 +108,6 @@ export function Hero() {
 
   const select = (id: string) => {
     setActiveId(id || null)
-    if (id) setSeated(true)
   }
 
   const panel = (
