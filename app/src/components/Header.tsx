@@ -1,13 +1,24 @@
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { profile } from '../content/profile'
 
 export function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link className="wordmark mono" to="/" aria-label="Akbar Aman, home">
+        <a
+          className="wordmark mono"
+          href="/#top"
+          aria-label="Akbar Aman, home"
+          onClick={(e) => {
+            if (window.location.pathname === '/') {
+              e.preventDefault()
+              document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' })
+              window.history.replaceState(null, '', '/#top')
+            }
+          }}
+        >
           akbar@akaman
-        </Link>
+        </a>
         <nav className="site-nav" aria-label="Primary">
           <a href="/#about">about</a>
           <a href="/#work">work</a>
