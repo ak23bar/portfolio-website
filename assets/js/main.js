@@ -961,6 +961,7 @@ Try 'help' for command overview</span>`;
             'resume.pdf': 'PDF document - /assets/files/Akbar_Resume.pdf\nSize: 122 KB\nRun `resume` to open it',
             'current_roles.txt': 'Active Professional Roles:\n• Enterprise AI Intern (Year-Round) - AHEAD\n• Engineering Success Mentor - University of Illinois Chicago',
             'skills.json': '{\n  "languages": ["Python", "C++", "JavaScript", "C", "Java", "ARM Assembly"],\n  "frameworks": ["PyTorch", "TensorFlow", "FastAPI", "Docker", "AWS"],\n  "domains": ["AI/ML", "Embedded Systems", "Web Development", "Computer Vision"],\n  "tools": ["Linux", "Git", "MATLAB", "Altium Designer", "Node.js"]\n}',
+            'certifications.txt': 'Anthropic: Claude Certified Architect – Foundations\nAnthropic: Claude Certified Developer – Foundations\nGoogle / UIC: AI Professional Certificate\nGoogle: Deploy Multi-Agent Architectures\nAWS: Agentic AI Demonstrated',
             'gpa.txt': 'Academic Performance:\nCurrent GPA: 3.54/4.0\nExpected BS: May 2027\nDean\'s List: Fall 2023, Spring 2024',
             'README.md': '# CodeLingo\nAI-powered code explanation tool for students learning to read and reason through code.\n\n## Features\n- Level-based explanations\n- Streaming output\n- Quiz mode\n- Misconception review\n\n## Tech Stack\nPython, Streamlit, Groq API, Llama 3.3',
             'app.py': '# CodeLingo Streamlit app entry point\n# Handles code input, explanation level selection, streaming responses, and quiz mode.',
@@ -1087,7 +1088,7 @@ Tasks: 127 total,   1 running, 126 sleeping,   0 stopped,   0 zombie
 
     goto: (args) => {
         const section = args[0];
-        const sections = ['home', 'about', 'experience', 'education', 'projects', 'contact'];
+        const sections = ['home', 'about', 'experience', 'education', 'projects', 'certifications', 'contact'];
         
         if (!section) return `goto: Available sections: ${sections.join(', ')}`;
         
@@ -1577,7 +1578,7 @@ document.addEventListener('DOMContentLoaded', function() {
     checkSectionVisibility();
     
     // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
