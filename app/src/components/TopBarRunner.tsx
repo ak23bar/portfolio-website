@@ -29,10 +29,9 @@ export function TopBarRunner() {
       if (!mark) return 0
       const trackBox = track.getBoundingClientRect()
       const markBox = mark.getBoundingClientRect()
-      // Park under the first letters; tip of the up-arrow is ~14px into the foot SVG.
-      const tipInAgent = 14
-      const underFirstGlyph = markBox.left - trackBox.left + 8
-      return Math.max(0, underFirstGlyph - tipInAgent)
+      // Stand just left of the wordmark and point sideways at it (no overlap).
+      const gap = 6
+      return Math.max(0, markBox.left - trackBox.left - agent.offsetWidth - gap)
     }
 
     const poseFor = (progress: number): Pose => {
@@ -136,7 +135,8 @@ export function TopBarRunner() {
             <path className="runner-leg runner-leg--r" d="M19 18v6" />
             <path className="runner-arm runner-arm--l" d="M10 11h-4" />
             <path className="runner-arm runner-arm--r" d="M22 11h4" />
-            <path className="runner-point" d="M16 8 L16 1 M16 1 L13 4 M16 1 L19 4" />
+            {/* Sideways point at the wordmark; kept clear of the letters */}
+            <path className="runner-point" d="M22 12 H30 M30 12 L27 9 M30 12 L27 15" />
           </svg>
 
           <svg className="runner-in-car" viewBox="0 0 44 26" width="40" height="24" focusable="false">

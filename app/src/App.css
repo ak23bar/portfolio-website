@@ -187,7 +187,7 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
 }
 
 .header-runner-agent[data-pose='point'] {
-  animation: runner-point-bob 1.8s ease-in-out infinite;
+  animation: runner-point-nudge 1.6s ease-in-out infinite;
 }
 
 .runner-body,
@@ -282,13 +282,13 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   }
 }
 
-@keyframes runner-point-bob {
+@keyframes runner-point-nudge {
   0%,
   100% {
     translate: 0 0;
   }
   50% {
-    translate: 0 -2px;
+    translate: 2px 0;
   }
 }
 
