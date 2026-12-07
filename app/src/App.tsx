@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Header } from './components/Header'
 import { HomePage } from './pages/HomePage'
 import { NowPage } from './pages/NowPage'
@@ -12,10 +13,12 @@ export default function App() {
           Skip to content
         </a>
         <Header />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/now" element={<NowPage />} />
-        </Routes>
+        <ErrorBoundary label="page">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/now" element={<NowPage />} />
+          </Routes>
+        </ErrorBoundary>
       </div>
     </BrowserRouter>
   )

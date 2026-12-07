@@ -12,6 +12,28 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      window.addEventListener('error', function (e) {
+        var root = document.getElementById('root')
+        if (!root || root.childElementCount) return
+        root.innerHTML =
+          '<pre style="white-space:pre-wrap;padding:1.5rem;color:#f88;font:14px/1.4 ui-monospace,monospace">Boot error: ' +
+          (e.message || 'unknown') +
+          '\n' +
+          (e.filename || '') +
+          ':' +
+          (e.lineno || '') +
+          '</pre>'
+      })
+      window.addEventListener('unhandledrejection', function (e) {
+        var root = document.getElementById('root')
+        if (!root || root.childElementCount) return
+        root.innerHTML =
+          '<pre style="white-space:pre-wrap;padding:1.5rem;color:#f88;font:14px/1.4 ui-monospace,monospace">Boot rejection: ' +
+          String(e.reason && e.reason.stack ? e.reason.stack : e.reason) +
+          '</pre>'
+      })
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

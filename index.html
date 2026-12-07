@@ -9,10 +9,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/build/index-xw3n_f7q.js"></script>
-    <link rel="stylesheet" crossorigin href="/build/index-Dsgv_7Sg.css">
+    <script type="module" crossorigin src="/build/index-DHreT3lk.js"></script>
+    <link rel="stylesheet" crossorigin href="/build/index-z5gE4CZ4.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      window.addEventListener('error', function (e) {
+        var root = document.getElementById('root')
+        if (!root || root.childElementCount) return
+        root.innerHTML =
+          '<pre style="white-space:pre-wrap;padding:1.5rem;color:#f88;font:14px/1.4 ui-monospace,monospace">Boot error: ' +
+          (e.message || 'unknown') +
+          '\n' +
+          (e.filename || '') +
+          ':' +
+          (e.lineno || '') +
+          '</pre>'
+      })
+      window.addEventListener('unhandledrejection', function (e) {
+        var root = document.getElementById('root')
+        if (!root || root.childElementCount) return
+        root.innerHTML =
+          '<pre style="white-space:pre-wrap;padding:1.5rem;color:#f88;font:14px/1.4 ui-monospace,monospace">Boot rejection: ' +
+          String(e.reason && e.reason.stack ? e.reason.stack : e.reason) +
+          '</pre>'
+      })
+    </script>
   </body>
 </html>
