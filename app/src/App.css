@@ -183,14 +183,6 @@
   z-index: 2;
 }
 
-.hero-eyebrow {
-  margin: 0 0 1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .hero-identity-row {
   display: flex;
   align-items: center;
@@ -228,13 +220,6 @@
   flex-wrap: wrap;
   gap: 0.65rem 0.85rem;
   align-items: center;
-}
-
-.hero-hint {
-  margin: 1.25rem 0 0;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
 }
 
 .hero-portrait {
@@ -282,14 +267,6 @@
   display: block;
   width: 100% !important;
   height: 100% !important;
-}
-
-.hero-3d-caption {
-  margin: 0.75rem 0 0;
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  text-align: right;
 }
 
 /* ---- accomplishments ---- */
@@ -476,10 +453,6 @@
 
   .hero-canvas {
     height: clamp(280px, 48vh, 420px);
-  }
-
-  .hero-3d-caption {
-    text-align: left;
   }
 
   .hero-thesis {

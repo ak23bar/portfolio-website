@@ -40,7 +40,7 @@ body {
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  inset: -8%;
   z-index: -1;
   pointer-events: none;
   background-image:
@@ -53,6 +53,16 @@ body::before {
     100% 100%,
     80px 80px,
     80px 80px;
+  animation: atmosphere-drift 48s ease-in-out infinite alternate;
+}
+
+@keyframes atmosphere-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, -1.2%, 0);
+  }
 }
 
 #root {
@@ -79,5 +89,9 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body::before {
+    animation: none;
   }
 }

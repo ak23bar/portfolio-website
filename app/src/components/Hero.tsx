@@ -39,7 +39,6 @@ export function Hero() {
     <section id="top" className="hero" ref={root}>
       <div className="wrap hero-layout">
         <header className="hero-copy">
-          <p className="hero-eyebrow mono">Enterprise AI · AHEAD</p>
           <div className="hero-identity-row">
             <figure className="hero-portrait">
               <img
@@ -76,16 +75,12 @@ export function Hero() {
               </a>
             </li>
           </ul>
-          <p className="hero-hint mono">Move your cursor — the console responds</p>
         </header>
 
         <figure className="hero-3d">
           <Suspense fallback={<div className="hero-canvas hero-canvas--fallback" />}>
             <HeroScene reducedMotion={reducedMotion} />
           </Suspense>
-          <figcaption className="hero-3d-caption mono">
-            orchestrator console · planner · executor · policy · evaluator
-          </figcaption>
         </figure>
       </div>
     </section>
