@@ -95,7 +95,7 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18px;
+  height: 26px;
   pointer-events: none;
   overflow: hidden;
 }
@@ -128,7 +128,7 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   position: absolute;
   left: 0;
   bottom: 1px;
-  width: 28px;
+  width: 40px;
   height: 24px;
   will-change: transform;
   transform: translate3d(0, 0, 0);
@@ -138,17 +138,70 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
 .header-runner-agent svg {
   display: block;
   overflow: visible;
+  position: absolute;
+  left: 0;
+  bottom: 0;
 }
 
-.runner-body {
+.runner-on-foot {
+  opacity: 1;
+}
+
+.runner-in-car {
+  opacity: 0;
+}
+
+.header-runner-agent[data-pose='car'] .runner-on-foot {
+  opacity: 0;
+}
+
+.header-runner-agent[data-pose='car'] .runner-in-car {
+  opacity: 1;
+}
+
+.header-runner-agent[data-pose='point'] .runner-point {
+  opacity: 1;
+}
+
+.header-runner-agent[data-pose='point'] .runner-arm--r {
+  opacity: 0;
+}
+
+.runner-point {
+  opacity: 0;
+  fill: none;
+  stroke: #9cc9e6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-runner-agent[data-pose='point'] {
+  animation: runner-point-bob 1.8s ease-in-out infinite;
+}
+
+.runner-body,
+.runner-car-body,
+.runner-car-fin {
   fill: #7eb6d9;
 }
 
-.runner-screen {
+.runner-screen,
+.runner-car-window {
   fill: #12151a;
 }
 
 .runner-led {
+  fill: #9cc9e6;
+}
+
+.runner-wheel {
+  fill: #2c3442;
+  stroke: #9cc9e6;
+  stroke-width: 1;
+}
+
+.runner-hub {
   fill: #9cc9e6;
 }
 
@@ -177,8 +230,17 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   animation: runner-pump 0.28s ease-in-out infinite;
 }
 
-.header-runner-agent[data-running='true'] .runner-led {
+.header-runner-agent[data-running='true'] .runner-led,
+.header-runner-agent[data-driving='true'] .runner-led {
   animation: runner-blink 0.56s steps(1) infinite;
+}
+
+.header-runner-agent[data-driving='true'] .runner-wheel {
+  animation: runner-spin 0.35s linear infinite;
+}
+
+.header-runner-agent[data-pose='car'][data-moving='true'] {
+  animation: runner-car-hop 0.45s ease-in-out;
 }
 
 @keyframes runner-stride {
@@ -210,6 +272,34 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   }
 }
 
+@keyframes runner-point-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes runner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes runner-car-hop {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -3px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
 .header-inner {
   position: relative;
   z-index: 1;
@@ -220,7 +310,7 @@ html[data-buddy-mode='mobile'] [class*='scroll-buddy'] {
   gap: 0.75rem 1rem;
   min-height: 56px;
   padding-block: 0.35rem;
-  padding-bottom: 0.55rem;
+  padding-bottom: 0.7rem;
 }
 
 .wordmark {
