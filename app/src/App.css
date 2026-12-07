@@ -39,6 +39,18 @@
   border-bottom: 1px solid var(--hairline);
 }
 
+.section-title {
+  margin: 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
 .section-head {
   display: grid;
   gap: 0.85rem;
@@ -542,9 +554,13 @@
 }
 
 .impact-item p {
-  margin: 0;
+  margin: 0.75rem 0 0;
   max-width: var(--measure);
   color: var(--text-muted);
+}
+
+.impact-item h3 + p {
+  margin-top: 0.65rem;
 }
 
 .about-standalone {
@@ -557,8 +573,8 @@
   color: var(--text-muted);
 }
 
-.about-standalone .section-label + .about-body {
-  margin-top: 1.15rem;
+.about-standalone .section-head {
+  margin-bottom: 0.35rem;
 }
 
 .about-signoff {

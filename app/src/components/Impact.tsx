@@ -8,7 +8,7 @@ export function Impact() {
     <section id="impact" className="impact" ref={root}>
       <div className="wrap">
         <div className="section-head">
-          <h2 className="section-label">impact</h2>
+          <h2 className="section-title">Impact</h2>
           <p className="section-lede">{impact.lede}</p>
         </div>
 
@@ -17,11 +17,13 @@ export function Impact() {
             <li key={item.id} className="impact-item">
               <p className="acc-kicker mono">{item.kicker}</p>
               <h3>{item.title}</h3>
-              <p>{item.body}</p>
+              {item.paragraphs.map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
               {'href' in item && item.href ? (
                 <p className="acc-link mono">
                   <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    Organization →
+                    {item.linkLabel}
                   </a>
                 </p>
               ) : null}
