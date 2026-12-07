@@ -1,6 +1,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { lazy, Suspense, useRef } from 'react'
+import { profile } from '../content/profile'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 const HeroScene = lazy(() =>
@@ -50,22 +51,21 @@ export function Hero() {
               />
             </figure>
             <div>
-              <h1 className="hero-brand">Akbar Aman</h1>
-              <p className="hero-identity mono">Computer Engineer / AI &amp; Systems</p>
+              <h1 className="hero-brand">{profile.headline}</h1>
+              <p className="hero-identity mono">{profile.identityLine}</p>
             </div>
           </div>
-          <p className="hero-thesis">
-            I design agentic systems where planning, tool use, evaluation, and human gates stay
-            explicit — so AI work holds up in production.
-          </p>
+          <p className="hero-thesis">{profile.thesis}</p>
+          <p className="hero-support">{profile.support}</p>
+          <p className="hero-brandline mono">{profile.brandLine}</p>
           <ul className="hero-actions">
             <li>
-              <a className="btn btn-primary" href="#accomplishments">
-                Accomplishments
+              <a className="btn btn-primary" href="#now">
+                What I&rsquo;m doing now
               </a>
             </li>
             <li>
-              <a className="btn" href="/Akbar_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={profile.links.resume} target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
             </li>

@@ -1,0 +1,31 @@
+import { impact } from '../content/impact'
+
+export function Impact() {
+  return (
+    <section id="impact" className="impact">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-label">impact</h2>
+          <p className="section-lede">{impact.lede}</p>
+        </div>
+
+        <ul className="impact-list">
+          {impact.items.map((item) => (
+            <li key={item.id} className="impact-item">
+              <p className="acc-kicker mono">{item.kicker}</p>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              {'href' in item && item.href ? (
+                <p className="acc-link mono">
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    Organization →
+                  </a>
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

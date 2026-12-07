@@ -1,72 +1,26 @@
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useRef } from 'react'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-
-gsap.registerPlugin(ScrollTrigger)
-
-const work = [
-  {
-    index: '01',
-    title: 'SAGE',
-    blurb: 'Governed agent orchestration with explicit permissions, MCP tools, and human approval.',
-    href: 'https://github.com/AKA-Services/SAGE',
-  },
-  {
-    index: '02',
-    title: 'Chess & search research',
-    blurb: 'UIC faculty-supervised benchmarks of Minimax vs MCTS across verified positions.',
-    href: 'https://github.com/ak23bar/murl-chess',
-  },
-  {
-    index: '03',
-    title: 'PocketFilter',
-    blurb: 'FPGA accelerator for real-time DNA target detection — 278/278 RTL match at 100 MHz.',
-    href: 'https://github.com/Team-12R/PocketFilter',
-  },
-]
+import { selectedWork } from '../content/work'
 
 export function SelectedWork() {
-  const reducedMotion = usePrefersReducedMotion()
-  const root = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      if (reducedMotion || !root.current) return
-      gsap.from('.work-item', {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top 80%',
-        },
-      })
-    },
-    { dependencies: [reducedMotion], scope: root },
-  )
-
   return (
-    <section id="work" className="work" ref={root}>
+    <section id="work" className="work">
       <div className="wrap">
         <div className="section-head">
-          <h2 className="section-label">selected work</h2>
+          <h2 className="section-label">selected work &amp; research</h2>
           <p className="section-lede">
-            Supporting evidence — systems that illustrate the accomplishments above. Not the whole
-            story.
+            A curated slice across the stack — governance and agents, applied research, and hardware
+            acceleration. Archive lives on Matrix.
           </p>
         </div>
 
         <ul className="work-list">
-          {work.map((item) => (
+          {selectedWork.map((item) => (
             <li key={item.title} className="work-item">
               <span className="work-index mono">{item.index}</span>
               <div className="work-body">
+                <p className="work-layer mono">{item.layer}</p>
                 <h3>{item.title}</h3>
                 <p>{item.blurb}</p>
+                <p className="work-status mono">{item.status}</p>
               </div>
               <a
                 className="work-link mono"

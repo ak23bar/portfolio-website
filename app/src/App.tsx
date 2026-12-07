@@ -1,23 +1,22 @@
-import { Accomplishments } from './components/Accomplishments'
-import { Contact } from './components/Contact'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { SelectedWork } from './components/SelectedWork'
+import { HomePage } from './pages/HomePage'
+import { NowPage } from './pages/NowPage'
 import './App.css'
 
 export default function App() {
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#accomplishments">
-        Skip to content
-      </a>
-      <Header />
-      <main>
-        <Hero />
-        <Accomplishments />
-        <SelectedWork />
-      </main>
-      <Contact />
-    </div>
+    <BrowserRouter>
+      <div className="app-shell">
+        <a className="skip-link" href="#now">
+          Skip to content
+        </a>
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/now" element={<NowPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   )
 }
