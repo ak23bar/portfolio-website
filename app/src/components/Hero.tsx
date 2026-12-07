@@ -148,21 +148,25 @@ export function Hero() {
             </figure>
             <div>
               <h1 className="hero-brand">{profile.headline}</h1>
-              <p className="hero-identity mono">{profile.identityLine}</p>
+              <p className="hero-identity">{profile.identityLine}</p>
             </div>
           </div>
           <p className="hero-thesis">{profile.thesis}</p>
           <p className="hero-support">{profile.support}</p>
+          <p className="hero-closing">{profile.closing}</p>
           <aside className="hero-aside">
-            <p className="hero-aside-kicker mono">At this desk</p>
+            <h2 className="hero-aside-kicker">At this desk</h2>
             <p className="hero-aside-body">{profile.deskInvite}</p>
+            <p className="hero-principles-intro">
+              <strong>{profile.principlesIntro}</strong>
+            </p>
             <ol className="hero-principles">
               {profile.principles.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ol>
-            <p className="hero-ask mono">
-              <span className="hero-ask-label">Ask me about</span>
+            <p className="hero-ask">
+              <span className="hero-ask-label">{profile.askLabel}</span>
               {profile.askAbout.map((item, i) => (
                 <span key={item.href} className="hero-ask-item">
                   {i > 0 ? <span className="hero-ask-sep" aria-hidden="true"> · </span> : null}

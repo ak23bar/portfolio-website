@@ -2,24 +2,27 @@ export const profile = {
   name: 'Akbar Aman',
   shortName: 'Akbar',
   anchor: 'AI & Systems Engineer',
-  identityLine: 'Computer Engineer / AI & Systems',
+  identityLine: 'Engineer. Researcher. Entrepreneur.',
   headline: "Hi, I'm Akbar.",
   thesis:
-    "I'm a computer engineer working across artificial intelligence, computing infrastructure, research, and entrepreneurship. I care about building reliable systems, exploring difficult ideas, and connecting technology with meaningful opportunities for people and organizations.",
+    "I'm a computer engineer with a curiosity for how things work, from the hardware beneath our computers to the intelligent systems we build on top of them.",
   support:
-    'My work spans enterprise AI, independent research, hardware/software co-design, education, and community engagement.',
+    'My work spans enterprise AI, computing infrastructure, applied research, and entrepreneurship. Beyond engineering, I spend my time teaching, building independent initiatives, and contributing to communities that bring people and technology together.',
+  closing: "I'm always learning something, building something, or exploring what comes next.",
   deskInvite:
-    'The scene on the right is interactive. Open a desk layer for a short technical note, or sit down when you want the arcade.',
+    'Take a look around. Explore the different layers of my desk, discover some of the ideas behind my work, or take a seat and play a few games.',
+  principlesIntro: 'A few principles I work by:',
   principles: [
-    'Ship systems people can run on a Monday, not demos that only work on stage.',
-    'Follow failures from silicon and networks up through agents, not just the happy path.',
-    'Measure progress by what stays reliable after the excitement fades.',
+    'Build things that work in the real world.',
+    'Understand the system before trying to improve it.',
+    'Never stop asking questions, learning, or sharing what you know.',
   ],
+  askLabel: 'Get to know me',
   askAbout: [
-    { label: 'what I’m doing now', href: '#now' },
-    { label: 'selected work', href: '#work' },
-    { label: 'recognition', href: '#recognition' },
-    { label: 'impact', href: '#impact' },
+    { label: "What I'm doing now", href: '#now' },
+    { label: 'My work', href: '#work' },
+    { label: 'Milestones', href: '#recognition' },
+    { label: 'Community & Impact', href: '#impact' },
   ],
   email: 'akbaraman797@gmail.com',
   links: {
